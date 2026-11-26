@@ -1,7 +1,6 @@
 <template>
   <div class="min-h-screen bg-revel-black flex">
 
-    <!-- Backdrop móvil: aparece cuando el drawer está abierto -->
     <Transition name="fade">
       <div
         v-if="ui.sidebarOpen"
@@ -12,7 +11,6 @@
 
     <DashboardSidebar />
 
-    <!-- Contenido: sin margen en móvil (sidebar es overlay), margen en desktop -->
     <div
       class="flex-1 flex flex-col min-h-screen transition-all duration-300"
       :class="ui.sidebarOpen ? 'lg:ml-64' : 'lg:ml-16'"

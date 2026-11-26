@@ -10,7 +10,6 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 const root = resolve(__dirname, '..')
 const screenshotsDir = resolve(__dirname, 'screenshots')
 
-// Convertir imagenes a base64 para incrustarlas en el HTML
 function img(name) {
   try {
     const buf = readFileSync(resolve(screenshotsDir, `${name}.png`))
@@ -363,7 +362,6 @@ const htmlDoc = `<!DOCTYPE html>
   </div>
 </div>
 
-
 <!-- ===== CAPITULO 1 ===== -->
 <div class="capitulo">
   <h1>1. Introduccion</h1>
@@ -390,7 +388,6 @@ const htmlDoc = `<!DOCTYPE html>
     </tbody>
   </table>
 </div>
-
 
 <!-- ===== CAPITULO 2 ===== -->
 <div class="capitulo">
@@ -454,7 +451,6 @@ const htmlDoc = `<!DOCTYPE html>
     <li><strong>Otro</strong> — para cualquier tipo no contemplado en las categorias anteriores</li>
   </ul>
 </div>
-
 
 <!-- ===== CAPITULO 3 ===== -->
 <div class="capitulo">
@@ -551,7 +547,6 @@ const htmlDoc = `<!DOCTYPE html>
   <p>El Administrador puede agregar nuevos proveedores, editar su informacion o eliminarlos del catalogo. Los usuarios con rol Organizador solo pueden consultar el catalogo sin hacer cambios.</p>
 </div>
 
-
 <!-- ===== CAPITULO 4 ===== -->
 <div class="capitulo">
   <h1>4. Rol Organizador</h1>
@@ -578,7 +573,6 @@ const htmlDoc = `<!DOCTYPE html>
   </ul>
   <p>Para el uso detallado de cada uno de estos modulos referirse al capitulo 3 de este manual.</p>
 </div>
-
 
 <!-- ===== CAPITULO 5 ===== -->
 <div class="capitulo">
@@ -609,7 +603,6 @@ const htmlDoc = `<!DOCTYPE html>
   <div class="nota"><strong>Nota importante</strong> — ante cualquier situacion de duda sobre la validez de un codigo el personal de escaner debe comunicarse con el Organizador o Administrador del evento antes de tomar una decision de acceso.</div>
 </div>
 
-
 <!-- ===== CAPITULO 6 ===== -->
 <div class="capitulo">
   <h1>6. Rol Pantalla</h1>
@@ -623,7 +616,6 @@ const htmlDoc = `<!DOCTYPE html>
   <p>Cuando un invitado sube una nueva fotografia aparece automaticamente una notificacion de Nueva foto y la imagen se agrega al ciclo de la presentacion. Si los invitados dejaron mensajes junto a sus fotografias estos aparecen en una banda de texto deslizante en la parte inferior de la pantalla.</p>
   <p>Para activar el modo pantalla completa el operador debe hacer doble clic en cualquier area de la pantalla. Se recomienda activar este modo antes de que comience el evento para una presentacion profesional. Si el indicador de conexion en la esquina superior derecha aparece en rojo se debe recargar la pagina para restablecer la conexion.</p>
 </div>
-
 
 <!-- ===== CAPITULO 7 ===== -->
 <div class="capitulo">
@@ -641,7 +633,6 @@ const htmlDoc = `<!DOCTYPE html>
   <p>El album digital tiene un sistema de apertura basado en la hora del evento. Si el invitado intenta acceder antes de que el evento comience ve un contador regresivo que muestra en dias, horas, minutos y segundos el tiempo restante para que el album se habilite. Una vez que el evento da inicio el area de subida se activa automaticamente.</p>
   <p>El invitado puede subir fotografias seleccionando archivos desde su dispositivo o arrastrando imagenes directamente sobre el area de carga. Los formatos aceptados son JPG, PNG y WebP con un limite de 10 megabytes por fotografia. Las fotografias seleccionadas aparecen en una cola antes de ser enviadas. Al hacer clic en el boton de subida el sistema las envia al servidor y muestra el progreso de cada una. Las fotografias subidas aparecen instantaneamente en la galeria del evento y en la pantalla de proyeccion si esta activa. La parte inferior de la pagina muestra la galeria completa del evento con todas las fotografias de todos los invitados.</p>
 </div>
-
 
 <!-- ===== CAPITULO 8 ===== -->
 <div class="capitulo">
@@ -679,7 +670,6 @@ const htmlDoc = `<!DOCTYPE html>
     </tbody>
   </table>
 </div>
-
 
 <!-- ===== CAPITULO 9 ===== -->
 <div class="capitulo">

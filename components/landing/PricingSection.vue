@@ -7,7 +7,6 @@
 
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
 
-      
       <div class="text-center max-w-2xl mx-auto mb-16 animate-on-scroll">
         <div class="inline-flex items-center gap-2 mb-5">
           <div class="h-px w-8 bg-revel-gold" />
@@ -20,7 +19,6 @@
         <p class="text-white/45 text-lg">Precios en MXN + IVA. Sin contratos. Sin sorpresas.</p>
       </div>
 
-      
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 items-start">
         <div
           v-for="(plan, i) in plans"
@@ -38,7 +36,7 @@
               : 'background: linear-gradient(145deg, rgba(28,28,28,0.95) 0%, rgba(10,10,10,0.98) 100%)'
           ]"
         >
-          
+
           <div v-if="plan.featured" class="absolute -top-3.5 left-1/2 -translate-x-1/2">
             <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#0a0a0a] px-3.5 py-1.5 rounded-full"
               style="background: linear-gradient(135deg, #d4af37, #f0d060)">
@@ -46,11 +44,9 @@
             </span>
           </div>
 
-          
           <div v-if="plan.featured" class="absolute inset-0 rounded-3xl pointer-events-none"
             style="box-shadow: inset 0 1px 0 rgba(212,175,55,0.15), 0 0 60px rgba(212,175,55,0.08)" />
 
-          
           <div class="mb-6">
             <h3 :class="['font-display text-lg font-bold mb-1', plan.featured ? 'text-revel-gold' : 'text-white']">
               {{ plan.name }}
@@ -58,7 +54,6 @@
             <p class="text-white/35 text-xs">{{ plan.desc }}</p>
           </div>
 
-          
           <div class="mb-7">
             <div class="flex items-baseline gap-1">
               <span v-if="!plan.custom"
@@ -71,7 +66,6 @@
             <p v-if="!plan.custom" class="text-white/25 text-xs mt-1">+ IVA · por evento</p>
           </div>
 
-          
           <a
             :href="`https://wa.me/${WA}?text=${plan.waMsg}`"
             target="_blank"
@@ -90,10 +84,8 @@
             </svg>
           </a>
 
-          
           <div class="mb-5 h-px" style="background: linear-gradient(90deg, transparent, rgba(255,255,255,0.07), transparent)" />
 
-          
           <ul class="space-y-3 flex-1">
             <li v-for="feat in plan.features" :key="feat" class="flex items-start gap-3 text-sm">
               <div class="flex-shrink-0 w-4 h-4 mt-0.5 rounded-full flex items-center justify-center"
@@ -109,7 +101,6 @@
         </div>
       </div>
 
-      
       <p class="text-center text-white/25 text-sm mt-10 animate-on-scroll">
         *Los precios pueden variar según las necesidades específicas de cada evento. Contáctanos para una cotización personalizada.
       </p>

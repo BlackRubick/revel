@@ -11,7 +11,7 @@ export default defineEventHandler(async (event) => {
   let where: Record<string, unknown> = {}
 
   if (caller.role === 'SUPPLIER') {
-    // Supplier solo ve sus propias bookings
+
     const supplierProfile = await prisma.supplier.findUnique({
       where: { supplierUserId: caller.userId },
       select: { id: true },

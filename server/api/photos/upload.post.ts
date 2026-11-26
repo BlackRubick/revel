@@ -20,7 +20,6 @@ export default defineEventHandler(async (event) => {
 
   const { eventId, guestCode, imageBase64, caption } = parsed.data
 
-  // Verificar que el evento existe y está activo (se permite subir fotos antes de que comience)
   const eventRecord = await prisma.event.findUnique({
     where: { id: eventId },
     select: { status: true },

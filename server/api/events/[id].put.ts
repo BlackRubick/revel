@@ -54,7 +54,6 @@ export default defineEventHandler(async (event) => {
     },
   })
 
-  // Sync event_tables when tableCount or tableCapacity changes
   if (parsed.data.tableCount !== undefined || parsed.data.tableCapacity !== undefined) {
     const newCount = updated.tableCount
     const newCapacity = updated.tableCapacity
@@ -66,7 +65,6 @@ export default defineEventHandler(async (event) => {
 
     const currentCount = existingTables.length
 
-    // Update capacity on all existing tables
     if (parsed.data.tableCapacity !== undefined) {
       await prisma.eventTable.updateMany({
         where: { eventId: id! },
@@ -74,7 +72,6 @@ export default defineEventHandler(async (event) => {
       })
     }
 
-    // Add missing tables if count increased
     if (newCount > currentCount) {
       for (let i = currentCount + 1; i <= newCount; i++) {
         await prisma.eventTable.create({
@@ -83,7 +80,6 @@ export default defineEventHandler(async (event) => {
       }
     }
 
-    // Remove extra tables if count decreased (only unassigned ones first)
     if (newCount < currentCount) {
       const toRemove = existingTables.slice(newCount)
       for (const table of toRemove) {

@@ -82,7 +82,6 @@
       </table>
     </div>
 
-    
     <UiModal v-model="showAddModal" title="Crear usuario">
       <form class="space-y-4" @submit.prevent="createUser">
         <UiInput v-model="newUser.name" label="Nombre completo" required />
@@ -96,7 +95,6 @@
       </template>
     </UiModal>
 
-    
     <UiModal v-model="showEditModal" title="Editar usuario">
       <form class="space-y-4" @submit.prevent="saveEdit">
         <UiInput v-model="editUser.name" label="Nombre completo" required />
@@ -110,7 +108,6 @@
       </template>
     </UiModal>
 
-    
     <UiModal v-model="showDeleteModal" title="Eliminar usuario">
       <div class="text-center py-2">
         <div class="w-14 h-14 rounded-2xl bg-red-500/10 flex items-center justify-center mx-auto mb-4">

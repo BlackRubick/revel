@@ -1,6 +1,6 @@
 <template>
   <div>
-    
+
     <template v-if="!selectedEventId">
       <div class="flex items-center justify-between mb-6">
         <div>
@@ -29,7 +29,7 @@
           class="card-revel overflow-hidden cursor-pointer group"
           @click="selectEvent(event.id)"
         >
-          
+
           <div class="h-32 relative overflow-hidden">
             <img
               v-if="event.coverImage"
@@ -50,7 +50,6 @@
             </div>
           </div>
 
-          
           <div class="p-4">
             <h3 class="font-display text-base font-semibold text-white mb-0.5 truncate group-hover:text-revel-gold transition-colors">
               {{ event.name }}
@@ -87,7 +86,6 @@
       </div>
     </template>
 
-    
     <template v-else>
       <div class="flex items-center gap-3 mb-6">
         <button

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <!-- Loading -->
+
     <div v-if="loading" class="min-h-screen bg-revel-black flex items-center justify-center">
       <div class="text-center">
         <div class="w-10 h-10 border-2 border-revel-gold/30 border-t-revel-gold rounded-full animate-spin mx-auto mb-4" />
@@ -8,7 +8,6 @@
       </div>
     </div>
 
-    <!-- Error -->
     <div v-else-if="error" class="min-h-screen bg-revel-black flex items-center justify-center px-4">
       <div class="card-revel p-8 text-center max-w-sm w-full">
         <div class="w-12 h-12 rounded-2xl bg-red-500/10 flex items-center justify-center mx-auto mb-3 text-red-400">
@@ -18,7 +17,6 @@
       </div>
     </div>
 
-    <!-- Invitación con plantilla seleccionada -->
     <InvitationCard
       v-else-if="data"
       :template-id="data.guest.event.templateId"

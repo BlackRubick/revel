@@ -1,7 +1,6 @@
 <template>
   <div>
 
-    <!-- Panel: link de registro -->
     <div class="card-revel p-4 mb-5 border border-revel-gold/20 bg-revel-gold/4">
       <div class="flex items-start justify-between gap-4 flex-wrap">
         <div class="flex items-center gap-3 min-w-0">
@@ -48,7 +47,6 @@
       </div>
     </div>
 
-    <!-- Barra de búsqueda y contador -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
       <div class="flex items-center gap-2 flex-wrap">
         <div class="relative flex-1 min-w-0">
@@ -90,7 +88,6 @@
       </div>
     </div>
 
-    <!-- Tabla de invitados -->
     <div class="card-revel overflow-hidden">
       <div v-if="guestsStore.loading" class="p-8 text-center">
         <div class="w-8 h-8 border-2 border-revel-gold/30 border-t-revel-gold rounded-full animate-spin mx-auto" />
@@ -210,7 +207,6 @@
       </div>
     </div>
 
-    <!-- Modal: Ver QR del invitado -->
     <UiModal v-model="showQrModal" title="Código QR del invitado" size="sm">
       <div v-if="selectedGuest" class="text-center">
         <p class="text-white/70 text-sm font-medium mb-4">{{ selectedGuest.name }}</p>
@@ -344,8 +340,8 @@ async function copyRegistroLink() {
   try {
     document.execCommand('copy')
   } catch {
-    // si execCommand falla, intentar clipboard API
-    try { await navigator.clipboard.writeText(url) } catch { /* nada */ }
+
+    try { await navigator.clipboard.writeText(url) } catch {  }
   }
   document.body.removeChild(el)
 
@@ -452,7 +448,7 @@ function csvCell(value: string | null | undefined) {
 async function exportContacts() {
   exporting.value = true
   try {
-    // Se piden todos los registros, no solo la página cargada
+
     const { get } = useApi()
     const res = await get<{ data: Guest[] }>('/api/guests', { eventId: props.eventId, limit: 10000 })
     const rows = [
@@ -467,7 +463,7 @@ async function exportContacts() {
       ]),
     ]
     const csv = rows.map(r => r.map(csvCell).join(',')).join('\r\n')
-    // BOM para que Excel respete acentos
+
     const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' })
     const link = document.createElement('a')
     const slug = (props.eventName ?? 'evento').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')

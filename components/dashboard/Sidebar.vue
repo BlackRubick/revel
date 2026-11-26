@@ -7,7 +7,7 @@
         : 'w-64 -translate-x-full lg:translate-x-0 lg:w-16',
     ]"
   >
-    
+
     <div class="flex items-center gap-3 px-4 h-16 border-b border-white/6 flex-shrink-0">
       <div class="w-8 h-8 rounded-lg bg-gold-gradient flex items-center justify-center flex-shrink-0 shadow-gold">
         <span class="font-display font-bold text-revel-black text-sm">R</span>
@@ -19,7 +19,6 @@
       </Transition>
     </div>
 
-    
     <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-0.5">
       <template v-for="group in navGroups" :key="group.label">
         <template v-if="group.items.some(i => canAccess(i.roles))">
@@ -48,7 +47,6 @@
       </template>
     </nav>
 
-    
     <div class="border-t border-white/6 p-3">
       <div v-if="ui.sidebarOpen" class="flex items-center gap-3 px-2 py-2 mb-2 rounded-lg">
         <div class="w-8 h-8 rounded-full bg-revel-gold/20 flex items-center justify-center flex-shrink-0">
@@ -84,7 +82,6 @@ const auth = useAuthStore()
 const { logout } = useAuth()
 const route = useRoute()
 
-// Cerrar drawer al navegar en móvil
 watch(() => route.path, () => {
   if (import.meta.client && window.innerWidth < 1024) {
     ui.sidebarOpen = false

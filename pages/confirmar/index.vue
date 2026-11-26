@@ -4,7 +4,7 @@
     <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-revel-gold/5 rounded-full blur-3xl" />
 
     <div class="relative z-10 w-full max-w-sm">
-      
+
       <div class="text-center mb-8">
         <div class="w-14 h-14 rounded-2xl bg-gold-gradient mx-auto mb-3 flex items-center justify-center shadow-gold">
           <span class="font-display font-bold text-revel-black text-2xl">R</span>

@@ -10,10 +10,9 @@
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
       <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
 
-        
         <div class="animate-on-scroll order-2 lg:order-1">
           <div class="relative">
-            
+
           <div class="absolute inset-0 -z-10 blur-3xl opacity-25 scale-75"
             style="background: radial-gradient(circle, rgba(212,175,55,0.4) 0%, transparent 70%); animation: glow-pulse 5s ease-in-out infinite;" />
 
@@ -36,7 +35,6 @@
               </div>
             </div>
 
-            
             <div class="mt-4 flex items-center justify-center gap-3 py-3 px-5 rounded-2xl mx-auto w-fit"
               style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07)">
               <div class="flex items-center gap-1.5">
@@ -49,7 +47,6 @@
               <span class="text-xs text-white/50">Actualización automática</span>
             </div>
 
-            
             <div class="absolute -top-5 -left-5 flex items-center gap-3 rounded-2xl px-4 py-3 shadow-card animate-float"
               style="background: rgba(10,10,10,0.92); border: 1px solid rgba(255,255,255,0.09); backdrop-filter: blur(16px)">
               <div class="w-9 h-9 rounded-xl bg-revel-gold/15 flex items-center justify-center flex-shrink-0">
@@ -63,7 +60,6 @@
               </div>
             </div>
 
-            
             <div class="absolute -bottom-3 -right-5 flex items-center gap-2.5 rounded-2xl px-4 py-3 shadow-card animate-float"
               style="background: rgba(10,10,10,0.92); border: 1px solid rgba(212,175,55,0.18); backdrop-filter: blur(16px); animation-delay: 1.5s">
               <div class="w-8 h-8 rounded-xl bg-revel-gold/10 flex items-center justify-center text-revel-gold">
@@ -82,7 +78,6 @@
           </div>
         </div>
 
-        
         <div class="animate-on-scroll order-1 lg:order-2">
           <div class="inline-flex items-center gap-2 mb-6">
             <div class="h-px w-8 bg-revel-gold" />

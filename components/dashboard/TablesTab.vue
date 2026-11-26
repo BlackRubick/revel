@@ -1,6 +1,6 @@
 <template>
   <div>
-    
+
     <div class="grid grid-cols-3 gap-4 mb-6">
       <div class="card-gold p-4 text-center">
         <div class="stat-number text-3xl">{{ tables.length }}</div>
@@ -16,7 +16,6 @@
       </div>
     </div>
 
-    
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
       <div
         v-for="table in tables"
@@ -79,7 +78,6 @@
       </div>
     </div>
 
-
     <UiModal v-model="showEditTableModal" title="Editar mesa" size="sm">
       <form v-if="editingTable" class="space-y-4" @submit.prevent="saveEditTable">
         <UiInput v-model="editTableForm.name" label="Nombre de la mesa" required />
@@ -115,11 +113,9 @@
       </template>
     </UiModal>
 
-
     <UiModal v-model="showTableModal" :title="selectedTable?.name" size="lg">
       <div v-if="selectedTable">
 
-        
         <div class="mb-6 p-4 rounded-2xl border border-white/[0.07]" style="background: rgba(255,255,255,0.02)">
           <div class="flex items-center justify-between mb-2">
             <span class="text-sm font-medium text-white/70">Ocupación</span>
@@ -141,7 +137,6 @@
           </div>
         </div>
 
-        
         <div v-if="availableSeats(selectedTable) > 0 && unassignedGuests.length" class="mb-6">
           <h4 class="text-sm font-semibold text-white/60 mb-3 uppercase tracking-wider">Agregar invitado</h4>
           <div class="flex gap-2">
@@ -178,7 +173,6 @@
           Todos los invitados ya tienen mesa asignada.
         </div>
 
-        
         <div>
           <h4 class="text-sm font-semibold text-white/60 mb-3 uppercase tracking-wider">
             Invitados en esta mesa ({{ tableGuests(selectedTable).length }})

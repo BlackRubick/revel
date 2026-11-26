@@ -1,10 +1,10 @@
 <template>
   <div class="min-h-screen bg-revel-black">
-    
+
     <div class="h-1 bg-gold-gradient" />
 
     <div class="max-w-2xl mx-auto px-4 py-8">
-      
+
       <div class="text-center mb-8">
         <div class="w-12 h-12 rounded-2xl bg-gold-gradient mx-auto mb-3 flex items-center justify-center shadow-gold">
           <span class="font-display font-bold text-revel-black text-xl">R</span>
@@ -14,19 +14,16 @@
         <p v-if="eventInfo?.name" class="text-revel-gold font-semibold text-base mt-1">{{ eventInfo.name }}</p>
       </div>
 
-      
       <div class="card-revel p-6 mb-6">
         <h2 class="font-display text-base font-semibold text-white mb-4 flex items-center gap-2">
           <svg class="w-4 h-4 text-revel-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
           Subir fotos
         </h2>
 
-        <!-- Bloqueado: evento en borrador o cancelado -->
         <div v-if="eventInfo && !albumOpen" class="text-center py-6">
           <p class="text-white/50 text-sm">El álbum de este evento no está disponible</p>
         </div>
 
-        <!-- Disponible: se pueden subir fotos incluso antes de que comience el evento -->
         <template v-else-if="albumOpen || !eventInfo">
           <div
             ref="dropZone"
@@ -44,7 +41,7 @@
             <div class="grid grid-cols-2 gap-2 mt-5" @click.stop>
               <UiButton size="sm" @click="cameraInput?.click()">📷 Tomar foto</UiButton>
               <UiButton size="sm" variant="secondary" @click="triggerFileInput">🖼️ Elegir fotos</UiButton>
-              <!-- Dentro del contenedor con @click.stop para que no abra también la galería -->
+
               <input
                 ref="cameraInput"
                 type="file"
@@ -65,7 +62,6 @@
           </div>
         </template>
 
-        
         <div v-if="uploadQueue.length" class="mt-4 space-y-2">
           <div
             v-for="item in uploadQueue"
@@ -116,7 +112,6 @@
         </UiButton>
       </div>
 
-      
       <div class="card-revel p-6">
         <div class="flex items-center justify-between mb-4">
           <h2 class="font-display text-base font-semibold text-white flex items-center gap-2">
@@ -158,7 +153,6 @@
       </div>
     </div>
 
-    
     <Teleport to="body">
       <Transition name="modal">
         <div
@@ -319,7 +313,7 @@ function triggerFileInput() {
 function handleFileChange(e: Event) {
   const input = e.target as HTMLInputElement
   if (input.files) addFiles(Array.from(input.files))
-  // Permite volver a elegir/tomar la misma foto
+
   input.value = ''
 }
 
@@ -365,7 +359,7 @@ function addFiles(files: File[]) {
       const item = uploadQueue.value.find((i) => i.id === id)
       if (item) item.preview = preview
     } catch {
-      // preview fallback — upload still works
+
     }
   })
 }

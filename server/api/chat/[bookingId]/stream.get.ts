@@ -5,7 +5,6 @@ export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig()
   const { bookingId } = getRouterParams(event)
 
-  // EventSource no puede enviar Authorization header — leer token de query param
   const query = getQuery(event)
   const token = (query.token as string) ?? getHeader(event, 'authorization')?.slice(7)
   if (!token) throw createError({ statusCode: 401, message: 'No autorizado' })
@@ -32,12 +31,11 @@ export default defineEventHandler(async (event) => {
   res.flushHeaders()
 
   const send = (data: string) => {
-    try { res.write(`data: ${data}\n\n`) } catch { /* connection closed */ }
+    try { res.write(`data: ${data}\n\n`) } catch {  }
   }
 
   registerSSE(bookingId, send)
 
-  // Heartbeat each 25s to keep nginx from closing the idle connection
   const heartbeat = setInterval(() => {
     try { res.write(': ping\n\n') } catch { }
   }, 25000)

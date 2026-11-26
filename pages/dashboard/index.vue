@@ -1,6 +1,6 @@
 <template>
   <div>
-    
+
     <div class="mb-8">
       <h2 class="font-display text-2xl font-bold text-white mb-1">
         Buen día, {{ auth.user?.name?.split(' ')[0] }}
@@ -10,7 +10,6 @@
       </p>
     </div>
 
-    
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
       <UiStatsCard
         :value="stats?.totalEvents ?? 0"
@@ -65,9 +64,8 @@
       </UiStatsCard>
     </div>
 
-    
     <div class="grid lg:grid-cols-3 gap-6">
-      
+
       <div class="lg:col-span-2 card-revel p-6">
         <div class="flex items-center justify-between mb-5">
           <h3 class="font-display text-lg font-semibold text-white">Eventos recientes</h3>
@@ -115,7 +113,6 @@
         </div>
       </div>
 
-      
       <div class="space-y-4">
         <div class="card-revel p-5">
           <h3 class="font-display text-base font-semibold text-white mb-4">Acciones rápidas</h3>
@@ -134,7 +131,6 @@
           </div>
         </div>
 
-        
         <div class="card-revel p-5">
           <h3 class="font-display text-base font-semibold text-white mb-4">Estado RSVP</h3>
           <div class="space-y-3">
@@ -165,7 +161,6 @@ import type { DashboardStats } from '~/types'
 
 const auth = useAuthStore()
 const { get } = useApi()
-
 
 const stats = ref<DashboardStats | null>(null)
 const loading = ref(true)

@@ -1,12 +1,5 @@
 import { prisma } from '~/server/utils/prisma'
 
-/**
- * Verifica que el usuario tenga acceso al chat de un booking.
- * Solo pueden acceder:
- *   - El SUPPLIER vinculado al booking
- *   - El ORGANIZER del evento al que pertenece el booking
- *   - Cualquier ADMIN
- */
 export async function checkChatAccess(
   bookingId: string,
   user: { userId: string; role: string },

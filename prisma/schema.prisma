@@ -142,7 +142,7 @@ model Event {
   venueAddress  String?
   venueMapUrl   String?
   type          String
-  category      String      @default("SOCIAL") // SOCIAL | BUSINESS
+  category      String      @default("SOCIAL")
   tableCount    Int         @default(10)
   tableCapacity Int         @default(8)
   status        EventStatus @default(DRAFT)

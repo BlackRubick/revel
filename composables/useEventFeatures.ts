@@ -1,11 +1,11 @@
 export type EventFeatureKey =
-  | 'rsvp'        // Confirmación de asistencia
-  | 'whatsapp'    // Envío de invitación por WhatsApp
-  | 'qr'          // Códigos QR
-  | 'album'       // Álbum digital (subir fotos)
-  | 'tables'      // Asignación de mesas
-  | 'download'    // Descarga de fotos en ZIP
-  | 'screen'      // Pantalla de proyección en tiempo real
+  | 'rsvp'
+  | 'whatsapp'
+  | 'qr'
+  | 'album'
+  | 'tables'
+  | 'download'
+  | 'screen'
 
 const PACKAGE_FEATURES: Record<string, EventFeatureKey[]> = {
   BASIC:         ['rsvp', 'whatsapp', 'qr', 'album'],

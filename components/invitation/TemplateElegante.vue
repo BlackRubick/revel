@@ -1,5 +1,5 @@
 <template>
-  <!-- Art Déco / Lujo — ideal para Bodas -->
+
   <div class="min-h-screen relative overflow-hidden" style="background:linear-gradient(160deg,#1A1A2E 0%,#16213E 60%,#0F3460 100%)">
     <svg class="absolute top-0 left-0 w-full" viewBox="0 0 400 80" fill="none">
       <line x1="0" y1="8" x2="400" y2="8" stroke="#C9A84C" stroke-width="0.8" opacity="0.5"/>
@@ -60,7 +60,7 @@
           <div><p class="text-xs" style="color:#C9A84C">Mesa asignada</p><p class="text-sm font-bold" style="color:#F5E6C8">{{ guest.table.name }}</p></div>
         </div>
       </div>
-      <div class="w-full max-w-sm flex flex-col gap-2">      <!-- QR -->
+      <div class="w-full max-w-sm flex flex-col gap-2">
       <div class="w-full max-w-sm flex flex-col items-center gap-2 mb-5">
         <img v-if="qrImage" :src="qrImage" class="w-36 h-36 rounded-2xl object-contain" style="border:2px solid rgba(201,168,76,0.4);background:#fff;padding:6px" />
         <div v-else class="w-36 h-36 rounded-2xl flex items-center justify-center" style="border:2px solid rgba(201,168,76,0.3);background:rgba(201,168,76,0.04)"><svg width="100" height="100" viewBox="0 0 100 100" fill="#C9A84C"><rect x="4" y="4" width="28" height="28" rx="3" fill="none" stroke="#C9A84C" stroke-width="3"/><rect x="10" y="10" width="16" height="16" rx="1"/><rect x="68" y="4" width="28" height="28" rx="3" fill="none" stroke="#C9A84C" stroke-width="3"/><rect x="74" y="10" width="16" height="16" rx="1"/><rect x="4" y="68" width="28" height="28" rx="3" fill="none" stroke="#C9A84C" stroke-width="3"/><rect x="10" y="74" width="16" height="16" rx="1"/><rect x="40" y="4" width="4" height="4"/><rect x="48" y="4" width="4" height="4"/><rect x="56" y="4" width="4" height="4"/><rect x="40" y="12" width="4" height="4"/><rect x="56" y="12" width="8" height="4"/><rect x="40" y="20" width="8" height="4"/><rect x="56" y="20" width="4" height="4"/><rect x="40" y="40" width="4" height="4"/><rect x="48" y="36" width="4" height="4"/><rect x="56" y="40" width="4" height="4"/><rect x="40" y="48" width="8" height="4"/><rect x="68" y="36" width="4" height="4"/><rect x="76" y="36" width="8" height="4"/><rect x="68" y="44" width="8" height="4"/><rect x="4" y="40" width="4" height="4"/><rect x="12" y="36" width="8" height="4"/><rect x="4" y="48" width="8" height="4"/><rect x="40" y="68" width="4" height="4"/><rect x="48" y="68" width="8" height="4"/><rect x="44" y="76" width="4" height="4"/><rect x="60" y="76" width="4" height="4"/><rect x="40" y="84" width="8" height="4"/><rect x="40" y="92" width="4" height="4"/></svg></div>

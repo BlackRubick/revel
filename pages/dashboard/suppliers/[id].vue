@@ -1,9 +1,8 @@
 <template>
   <div class="flex-1 flex flex-col overflow-hidden">
 
-    <!-- Top bar -->
     <div class="flex-shrink-0 px-4 lg:px-6 py-3 border-b border-white/8 bg-revel-gray-dark/80 flex items-center gap-3 flex-wrap min-w-0">
-      <!-- Breadcrumb -->
+
       <NuxtLink to="/dashboard/suppliers" class="flex items-center gap-1.5 text-sm text-white/40 hover:text-white/70 transition-colors flex-shrink-0">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
@@ -14,7 +13,6 @@
       <template v-if="supplier && !loading">
         <span class="text-white/15 flex-shrink-0 hidden sm:inline">/</span>
 
-        <!-- Supplier identity -->
         <div class="flex items-center gap-2.5 flex-1 min-w-0">
           <div class="w-7 h-7 rounded-lg flex-shrink-0 flex items-center justify-center text-white/80" :style="{ background: categoryColor(supplier.category) }" v-html="categoryIcon(supplier.category)"/>
           <div class="min-w-0 flex items-center gap-2 flex-wrap">
@@ -24,7 +22,6 @@
           </div>
         </div>
 
-        <!-- Actions -->
         <div class="flex items-center gap-2 flex-shrink-0 ml-auto">
           <div class="hidden md:flex gap-4 text-center mr-2">
             <div>
@@ -48,20 +45,16 @@
         </div>
       </template>
 
-      <!-- Loading -->
       <div v-else-if="loading" class="flex items-center gap-3 flex-1">
         <div class="w-7 h-7 shimmer rounded-lg flex-shrink-0"/>
         <div class="w-36 h-4 shimmer rounded"/>
       </div>
     </div>
 
-    <!-- Two-column body -->
     <div class="flex-1 flex overflow-hidden min-h-0">
 
-      <!-- LEFT: bookings sidebar -->
       <div class="w-64 lg:w-72 flex-shrink-0 border-r border-white/8 flex flex-col overflow-hidden bg-revel-gray-dark/30">
 
-        <!-- Linked user -->
         <div v-if="supplier" class="px-3 py-3 border-b border-white/6 flex-shrink-0">
           <p class="text-[9px] font-semibold text-white/25 uppercase tracking-wider mb-1.5">Usuario de acceso</p>
           <div v-if="supplier.supplierUser" class="flex items-center gap-2">
@@ -80,7 +73,6 @@
           </div>
         </div>
 
-        <!-- Supplier contact (compact) -->
         <div v-if="supplier && (supplier.phone || supplier.email)" class="px-3 py-2 border-b border-white/6 flex-shrink-0 flex flex-wrap gap-x-3 gap-y-1">
           <a v-if="supplier.phone" :href="`https://wa.me/52${supplier.phone.replace(/\D/g,'')}`" target="_blank"
             class="flex items-center gap-1 text-[10px] text-white/35 hover:text-green-400 transition-colors">
@@ -93,17 +85,14 @@
           </a>
         </div>
 
-        <!-- Events label -->
         <div class="px-3 py-2 flex-shrink-0">
           <p class="text-[9px] font-semibold text-white/25 uppercase tracking-wider">Eventos asignados</p>
         </div>
 
-        <!-- Loading -->
         <div v-if="loading" class="px-3 space-y-2 flex-1">
           <div v-for="i in 4" :key="i" class="h-14 shimmer rounded-xl"/>
         </div>
 
-        <!-- Empty -->
         <div v-else-if="!supplier?.bookings?.length" class="flex-1 flex flex-col items-center justify-center px-4 py-8 text-center">
           <svg class="w-7 h-7 text-white/15 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
@@ -112,7 +101,6 @@
           <button class="mt-2 text-xs text-revel-gold/60 hover:text-revel-gold transition-colors" @click="openAddBooking">+ Asignar evento</button>
         </div>
 
-        <!-- Booking list -->
         <div v-else class="flex-1 overflow-y-auto px-2 pb-2 space-y-0.5">
           <button
             v-for="b in supplier!.bookings"
@@ -135,7 +123,7 @@
                   <span class="text-[9px] text-white/30">{{ formatCost(b.cost) }} {{ b.currency }}</span>
                 </div>
               </div>
-              <!-- Hover actions -->
+
               <div class="flex gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0">
                 <button class="p-1 rounded-md hover:bg-white/10 text-white/30 hover:text-white/70 transition-all" @click.stop="openEditBooking(b)">
                   <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
@@ -148,14 +136,12 @@
           </button>
         </div>
 
-        <!-- Stats (bottom) -->
         <div v-if="supplier?.bookings?.length" class="flex-shrink-0 px-3 py-2.5 border-t border-white/6 flex items-center justify-between">
           <span class="text-[10px] text-white/30">{{ supplier!.bookings!.length }} evento{{ supplier!.bookings!.length !== 1 ? 's' : '' }}</span>
           <span class="text-[10px] font-semibold text-revel-gold">${{ totalFormatted }}</span>
         </div>
       </div>
 
-      <!-- RIGHT: Chat -->
       <div class="flex-1 flex flex-col overflow-hidden min-w-0">
         <template v-if="chatBooking && supplier">
           <SupplierChat
@@ -178,7 +164,6 @@
       </div>
     </div>
 
-    <!-- Modals -->
     <UiModal v-model="showBookingModal" :title="editingBookingId ? 'Editar evento asignado' : 'Asignar evento al proveedor'">
       <div class="space-y-4">
         <div v-if="!editingBookingId">

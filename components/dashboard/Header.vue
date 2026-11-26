@@ -1,6 +1,6 @@
 <template>
   <header class="h-16 border-b border-white/6 bg-revel-gray-dark/50 backdrop-blur-sm flex items-center px-4 lg:px-6 gap-4 sticky top-0 z-30">
-    
+
     <button
       class="w-8 h-8 flex items-center justify-center rounded-lg text-white/50 hover:text-white hover:bg-white/5 transition-all"
       @click="ui.toggleSidebar()"
@@ -10,12 +10,10 @@
       </svg>
     </button>
 
-    
     <div class="flex-1">
       <h1 class="text-sm font-semibold text-white">{{ pageTitle }}</h1>
     </div>
 
-    
     <div class="flex items-center gap-2">
       <div class="w-8 h-8 rounded-full bg-revel-gold/20 flex items-center justify-center cursor-pointer">
         <span class="text-revel-gold text-xs font-bold">{{ initials }}</span>
@@ -52,7 +50,7 @@ const pageTitles: Record<string, string> = {
 }
 
 const pageTitle = computed(() => {
-  // Primero buscar coincidencia exacta, luego prefijo más largo
+
   if (pageTitles[route.path]) return pageTitles[route.path]
   const match = Object.entries(pageTitles)
     .filter(([path]) => path !== '/dashboard' && route.path.startsWith(path + '/'))

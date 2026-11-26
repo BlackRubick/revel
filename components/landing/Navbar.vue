@@ -9,7 +9,6 @@
   >
     <div class="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between">
 
-      
       <NuxtLink to="/" class="flex items-center gap-3 group">
         <div class="relative">
           <div class="w-8 h-8 rounded-lg bg-gold-gradient flex items-center justify-center shadow-gold transition-all duration-500 group-hover:shadow-gold-strong group-hover:scale-105">
@@ -22,7 +21,6 @@
         </span>
       </NuxtLink>
 
-      
       <div class="hidden md:flex items-center gap-1 bg-white/[0.04] border border-white/[0.07] rounded-full px-2 py-1.5 backdrop-blur-sm">
         <a
           v-for="link in navLinks"
@@ -34,7 +32,6 @@
         </a>
       </div>
 
-      
       <div class="w-32" />
     </div>
   </nav>

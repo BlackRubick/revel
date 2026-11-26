@@ -1,7 +1,6 @@
 <template>
   <div class="space-y-6">
 
-    <!-- Link para el cliente -->
     <div class="card-revel p-5 flex items-center gap-4 flex-wrap">
       <div class="flex-1 min-w-0">
         <p class="text-xs text-white/40 font-semibold uppercase tracking-wide mb-1">Link de seguimiento para el cliente</p>
@@ -19,7 +18,7 @@
     </div>
 
     <div class="grid lg:grid-cols-2 gap-6">
-      <!-- Etapas del evento -->
+
       <div>
         <div class="flex items-center justify-between mb-4">
           <h3 class="text-sm font-semibold text-white/70 uppercase tracking-widest">Etapas del evento</h3>
@@ -52,7 +51,7 @@
             :key="stage.id"
             class="card-revel p-4 flex items-center gap-3 group hover:border-white/12 transition-all"
           >
-            <!-- Toggle check -->
+
             <button
               class="w-6 h-6 rounded-full flex-shrink-0 flex items-center justify-center border-2 transition-all"
               :class="stage.completedAt
@@ -65,7 +64,6 @@
               </svg>
             </button>
 
-            <!-- Info -->
             <div class="flex-1 min-w-0">
               <p class="text-sm font-medium" :class="stage.completedAt ? 'text-white/40 line-through' : 'text-white'">
                 {{ stage.title }}
@@ -76,10 +74,8 @@
               </p>
             </div>
 
-            <!-- Número de orden -->
             <span class="text-xs text-white/20 flex-shrink-0">#{{ idx + 1 }}</span>
 
-            <!-- Eliminar -->
             <button
               class="opacity-0 group-hover:opacity-100 p-1.5 rounded-lg bg-white/5 hover:bg-red-500/10 text-white/40 hover:text-red-400 transition-all flex-shrink-0"
               @click="deleteStage(stage.id)"
@@ -91,7 +87,6 @@
           </div>
         </div>
 
-        <!-- Barra de progreso -->
         <div v-if="stages.length" class="mt-4 p-3 card-revel">
           <div class="flex items-center justify-between text-xs text-white/40 mb-2">
             <span>Progreso del evento</span>
@@ -106,7 +101,6 @@
         </div>
       </div>
 
-      <!-- Estado de proveedores -->
       <div>
         <h3 class="text-sm font-semibold text-white/70 uppercase tracking-widest mb-4">Estado de proveedores</h3>
 
@@ -149,7 +143,6 @@
       </div>
     </div>
 
-    <!-- Modal agregar etapa -->
     <UiModal v-model="showAddStage" title="Agregar etapa">
       <div class="space-y-4">
         <div>
@@ -297,7 +290,6 @@ onMounted(async () => {
   loadingStages.value = false
   loadingBookings.value = false
 
-  // Socket.IO — actualizaciones en tiempo real para el organizador
   if (import.meta.client) {
     const { io } = await import('socket.io-client')
     socket.value = io(config.public.socketUrl, { transports: ['websocket', 'polling'] })

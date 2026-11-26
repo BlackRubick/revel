@@ -38,14 +38,9 @@ function getClient(apiKey: string) {
   return client
 }
 
-/**
- * Revisa con visión la edición de un invitado sobre una foto del álbum.
- * Sin API key, o si el servicio falla, devuelve PENDING para que el
- * organizador la revise manualmente (nunca se publica sin revisión).
- */
 export async function moderateAnnotationImage(opts: {
   originalUrl: string
-  editedBase64: string // data URL o base64 JPEG
+  editedBase64: string
   texts: string[]
 }): Promise<ModerationVerdict> {
   const config = useRuntimeConfig()

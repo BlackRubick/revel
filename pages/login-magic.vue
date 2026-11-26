@@ -1,16 +1,15 @@
 <template>
   <div class="animate-fade-in">
-    <!-- Encabezado -->
+
     <div class="text-center mb-8">
       <h1 class="font-display text-5xl font-bold mb-3 text-gradient-gold" style="letter-spacing: 0.06em;">Rével</h1>
       <p class="text-white/40 text-sm tracking-wide">Bienvenido de vuelta</p>
     </div>
 
-    <!-- Tarjeta principal -->
     <div class="relative rounded-2xl overflow-hidden">
-      <!-- Borde dorado superior -->
+
       <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-revel-gold/40 to-transparent" />
-      <!-- Fondo glass -->
+
       <div class="bg-gradient-to-b from-white/4 to-black/60 backdrop-blur-xl border border-white/8 rounded-2xl p-8">
 
         <form @submit.prevent="handleSubmit">

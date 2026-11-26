@@ -1,6 +1,6 @@
 <template>
   <div class="fixed inset-0 z-[60] bg-revel-black flex flex-col">
-    <!-- Barra superior -->
+
     <div class="flex items-center justify-between px-4 py-3 border-b border-white/8">
       <button class="text-white/60 hover:text-white text-sm" :disabled="saving" @click="emit('close')">Cancelar</button>
       <p class="font-display text-white text-sm font-semibold">{{ local ? 'Editar foto' : 'Dibuja y escribe' }}</p>
@@ -9,7 +9,6 @@
       </UiButton>
     </div>
 
-    <!-- Lienzo -->
     <div ref="stage" class="flex-1 min-h-0 flex items-center justify-center p-3 overflow-hidden">
       <div v-if="loadError" class="text-center text-white/50 text-sm max-w-xs">{{ loadError }}</div>
       <div v-else class="relative max-w-full max-h-full" :style="canvasBoxStyle">
@@ -28,7 +27,6 @@
       </div>
     </div>
 
-    <!-- Entrada de texto -->
     <div v-if="pendingText" class="px-4 pb-2">
       <div class="flex gap-2">
         <input
@@ -45,7 +43,6 @@
       <p v-if="textWarning" class="text-xs text-red-400 mt-1">{{ textWarning }}</p>
     </div>
 
-    <!-- Herramientas -->
     <div class="border-t border-white/8 px-4 pt-3 pb-4 space-y-3">
       <div class="flex items-center gap-2 overflow-x-auto">
         <button
@@ -97,8 +94,6 @@
 import type { Photo } from '~/types'
 import { findProfanity } from '~/utils/profanity'
 
-// Con `photo` publica una dedicatoria sobre una foto del álbum; con `src` edita una foto
-// local (antes de subirla) y devuelve el resultado en `edited`.
 const props = defineProps<{ photo?: Photo; src?: string; guestCode?: string }>()
 const emit = defineEmits<{ close: []; saved: [message: string]; edited: [imageBase64: string] }>()
 const local = computed(() => !props.photo)
@@ -143,7 +138,6 @@ const textWarning = computed(() =>
 )
 const nameWarning = computed(() => (findProfanity(authorName.value) ? 'Ese nombre no está permitido.' : ''))
 
-// Ajusta el lienzo al espacio disponible conservando la proporción de la foto
 const canvasBoxStyle = computed(() => {
   const { w, h } = imgSize.value
   const scale = Math.min(stageSize.value.w / w, stageSize.value.h / h)
@@ -164,7 +158,6 @@ function toImageCoords(e: PointerEvent): Point {
   }
 }
 
-// El grosor se expresa relativo a ~1000px para que se vea igual en cualquier resolución
 function scaled(n: number) {
   return n * (Math.max(imgSize.value.w, imgSize.value.h) / 1000)
 }

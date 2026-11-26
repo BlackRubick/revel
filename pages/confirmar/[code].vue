@@ -1,7 +1,6 @@
 <template>
   <div class="rsvp-page">
 
-    <!-- Cover image header -->
     <div class="rsvp-header" :style="headerStyle">
       <div class="rsvp-header-overlay" />
       <div class="rsvp-header-content">
@@ -11,16 +10,13 @@
       </div>
     </div>
 
-    <!-- Main content -->
     <div class="rsvp-body">
 
-      <!-- Loading -->
       <div v-if="loading" class="rsvp-card rsvp-center">
         <div class="rsvp-spinner" />
         <p class="rsvp-muted">Cargando invitación...</p>
       </div>
 
-      <!-- Error -->
       <div v-else-if="error" class="rsvp-card rsvp-center">
         <svg class="rsvp-icon-svg rsvp-icon-error" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/>
@@ -31,7 +27,6 @@
 
       <template v-else-if="data">
 
-        <!-- Guest card -->
         <div class="rsvp-card">
           <div class="rsvp-guest-row">
             <div class="rsvp-avatar" :style="avatarStyle">{{ data.guest.name[0].toUpperCase() }}</div>
@@ -70,7 +65,6 @@
           </div>
         </div>
 
-        <!-- Confirmed state -->
         <div v-if="confirmed" class="rsvp-card rsvp-center">
           <div class="rsvp-confirm-icon" :style="iconBgStyle">
             <svg v-if="rsvpStatus === 'CONFIRMED'" class="rsvp-check-svg" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -88,7 +82,6 @@
           </p>
         </div>
 
-        <!-- RSVP pending -->
         <div v-else-if="data.guest.rsvpStatus === 'PENDING'" class="rsvp-card">
           <h3 class="rsvp-card-title rsvp-center">¿Podrás acompañarnos?</h3>
 
@@ -114,7 +107,6 @@
             </button>
           </div>
 
-          <!-- Companions -->
           <Transition name="slide-down">
             <div v-if="selectedStatus === 'CONFIRMED' && data.guest.companions > 0" class="rsvp-companions">
               <p class="rsvp-companions-label">
@@ -129,7 +121,6 @@
             </div>
           </Transition>
 
-          <!-- Message -->
           <div class="rsvp-field">
             <label class="rsvp-field-label">Deja un mensaje (opcional)</label>
             <textarea
@@ -152,7 +143,6 @@
           </button>
         </div>
 
-        <!-- Already responded -->
         <div v-else class="rsvp-card rsvp-center">
           <div class="rsvp-confirm-icon" :style="iconBgStyle">
             <svg v-if="data.guest.rsvpStatus === 'CONFIRMED'" class="rsvp-check-svg" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -278,7 +268,7 @@ async function confirmRsvp() {
     rsvpStatus.value = selectedStatus.value
     confirmed.value = true
   } catch {
-    // silencioso
+
   } finally {
     confirming.value = false
   }
@@ -294,7 +284,6 @@ onMounted(loadData)
 </script>
 
 <style scoped>
-/* ── Base ── */
 .rsvp-page {
   min-height: 100vh;
   background: #0d0d14;
@@ -304,8 +293,6 @@ onMounted(loadData)
   font-family: system-ui, -apple-system, sans-serif;
   color: #e8e0d0;
 }
-
-/* ── Header ── */
 .rsvp-header {
   width: 100%;
   min-height: 260px;
@@ -348,8 +335,6 @@ onMounted(loadData)
   font-style: italic;
   margin: 0;
 }
-
-/* ── Body ── */
 .rsvp-body {
   width: 100%;
   max-width: 440px;
@@ -359,8 +344,6 @@ onMounted(loadData)
   gap: 1rem;
   flex: 1;
 }
-
-/* ── Card ── */
 .rsvp-card {
   background: #16161f;
   border: 1px solid rgba(255,255,255,0.07);
@@ -368,8 +351,6 @@ onMounted(loadData)
   padding: 1.5rem;
 }
 .rsvp-center { text-align: center; }
-
-/* ── Guest row ── */
 .rsvp-guest-row {
   display: flex;
   align-items: center;
@@ -401,15 +382,11 @@ onMounted(loadData)
   margin: 0;
   font-weight: 400;
 }
-
-/* ── Divider ── */
 .rsvp-divider {
   height: 1px;
   background: rgba(255,255,255,0.06);
   margin-bottom: 1.1rem;
 }
-
-/* ── Event details ── */
 .rsvp-event-details {
   display: flex;
   flex-direction: column;
@@ -434,8 +411,6 @@ onMounted(loadData)
   text-underline-offset: 3px;
   text-decoration-color: rgba(255,255,255,0.2);
 }
-
-/* ── Table badge ── */
 .rsvp-table-badge {
   display: inline-flex;
   align-items: center;
@@ -447,16 +422,12 @@ onMounted(loadData)
   font-size: 0.78rem;
 }
 .rsvp-table-icon { width: 13px; height: 13px; }
-
-/* ── Card title ── */
 .rsvp-card-title {
   font-size: 1.1rem;
   font-weight: 400;
   color: #fff;
   margin: 0 0 0.5rem;
 }
-
-/* ── Confirm icon ── */
 .rsvp-confirm-icon {
   width: 56px;
   height: 56px;
@@ -471,8 +442,6 @@ onMounted(loadData)
   height: 26px;
   color: #C8A96E;
 }
-
-/* ── RSVP options ── */
 .rsvp-options {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -505,8 +474,6 @@ onMounted(loadData)
   color: rgba(239,100,100,0.9);
 }
 .rsvp-option-icon { width: 22px; height: 22px; }
-
-/* ── Companions ── */
 .rsvp-companions {
   background: rgba(255,255,255,0.04);
   border: 1px solid rgba(255,255,255,0.08);
@@ -551,8 +518,6 @@ onMounted(loadData)
   text-align: center;
   font-weight: 300;
 }
-
-/* ── Field ── */
 .rsvp-field { margin-bottom: 1.25rem; }
 .rsvp-field-label {
   display: block;
@@ -577,8 +542,6 @@ onMounted(loadData)
 }
 .rsvp-textarea:focus { border-color: rgba(255,255,255,0.25); }
 .rsvp-textarea::placeholder { color: rgba(255,255,255,0.2); }
-
-/* ── Confirm button ── */
 .rsvp-btn-confirm {
   width: 100%;
   border: none;
@@ -608,21 +571,15 @@ onMounted(loadData)
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
-
-/* ── Already responded ── */
 .rsvp-already {
   font-size: 0.95rem;
   color: rgba(255,255,255,0.6);
   font-style: italic;
   margin: 0;
 }
-
-/* ── Helpers ── */
 .rsvp-muted { font-size: 0.85rem; color: rgba(255,255,255,0.4); margin: 0; }
 .rsvp-icon-svg { width: 48px; height: 48px; margin: 0 auto 0.75rem; display: block; }
 .rsvp-icon-error { color: rgba(239,68,68,0.6); }
-
-/* ── Spinner ── */
 .rsvp-spinner {
   width: 32px;
   height: 32px;
@@ -632,8 +589,6 @@ onMounted(loadData)
   animation: spin 0.8s linear infinite;
   margin: 0 auto 0.75rem;
 }
-
-/* ── Footer ── */
 .rsvp-footer {
   margin: 1.5rem 0 2rem;
   font-size: 0.7rem;
@@ -641,15 +596,11 @@ onMounted(loadData)
   color: rgba(255,255,255,0.18);
   text-transform: uppercase;
 }
-
-/* ── Animations ── */
 @keyframes spin { to { transform: rotate(360deg); } }
 
 .slide-down-enter-active { transition: all 0.3s ease; }
 .slide-down-leave-active { transition: all 0.2s ease; }
 .slide-down-enter-from, .slide-down-leave-to { opacity: 0; transform: translateY(-8px); }
-
-/* ── Responsive ── */
 @media (max-width: 480px) {
   .rsvp-header { min-height: 220px; }
   .rsvp-header-title { font-size: 1.6rem; }

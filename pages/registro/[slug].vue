@@ -1,7 +1,6 @@
 <template>
   <div class="min-h-screen bg-revel-black relative overflow-hidden">
 
-    <!-- Fondo dinámico -->
     <div class="absolute inset-0">
       <img
         v-if="event?.coverImage"
@@ -21,7 +20,6 @@
 
     <div class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-12">
 
-      <!-- Loading inicial -->
       <Transition name="fade">
         <div v-if="pageLoading" class="text-center">
           <div class="w-10 h-10 border-2 border-revel-gold/30 border-t-revel-gold rounded-full animate-spin mx-auto mb-4" />
@@ -29,7 +27,6 @@
         </div>
       </Transition>
 
-      <!-- Error: evento no encontrado / finalizado -->
       <Transition name="fade">
         <div v-if="!pageLoading && pageError" class="glass rounded-3xl p-8 text-center max-w-sm w-full border border-white/10">
           <div class="w-12 h-12 rounded-2xl bg-red-500/10 flex items-center justify-center mx-auto mb-4 text-red-400">
@@ -42,11 +39,9 @@
         </div>
       </Transition>
 
-      <!-- PASO 1: Formulario -->
       <Transition name="slide-up">
         <div v-if="!pageLoading && !pageError && step === 'form'" class="w-full max-w-sm">
 
-          <!-- Logo Rével -->
           <div class="text-center mb-6">
             <div class="w-11 h-11 rounded-xl bg-gold-gradient mx-auto mb-2 flex items-center justify-center shadow-gold">
               <span class="font-display font-bold text-revel-black text-xl">R</span>
@@ -54,10 +49,8 @@
             <span class="font-display text-sm font-semibold text-white/50 tracking-widest uppercase">Rével</span>
           </div>
 
-          <!-- Card del formulario -->
           <div class="glass rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
 
-            <!-- Header del evento -->
             <div class="px-6 pt-6 pb-5 text-center border-b border-white/8">
               <p class="text-revel-gold/70 text-[11px] font-semibold uppercase tracking-widest mb-3">
                 {{ isBusiness ? 'Registro de asistentes' : 'Estás invitado/a' }}
@@ -68,7 +61,6 @@
               <p class="text-revel-gold text-sm font-medium">{{ formatDate(event?.date) }}</p>
             </div>
 
-            <!-- Mini-info del evento -->
             <div class="px-6 py-4 space-y-2.5 border-b border-white/8">
               <div class="flex items-center gap-3">
                 <div class="w-7 h-7 rounded-lg bg-revel-gold/10 flex items-center justify-center flex-shrink-0">
@@ -95,13 +87,11 @@
               </div>
             </div>
 
-            <!-- Campos del formulario -->
             <div class="px-6 py-5 space-y-5">
               <p class="text-xs text-white/40 text-center">
                 {{ isBusiness ? 'Completa tus datos para obtener tu acceso' : 'Completa tus datos para obtener tu invitación' }}
               </p>
 
-              <!-- Nombre -->
               <div>
                 <label class="block text-xs font-medium text-white/55 uppercase tracking-wider mb-2">
                   Tu nombre completo
@@ -116,7 +106,6 @@
                 />
               </div>
 
-              <!-- Datos de contacto (solo eventos empresariales) -->
               <template v-if="isBusiness">
                 <div>
                   <label class="block text-xs font-medium text-white/55 uppercase tracking-wider mb-2">
@@ -162,7 +151,6 @@
                 </div>
               </template>
 
-              <!-- Acompañantes -->
               <div v-if="!isBusiness">
                 <label class="block text-xs font-medium text-white/55 uppercase tracking-wider mb-2">
                   Acompañantes
@@ -201,7 +189,6 @@
                   Total: {{ form.companions + 1 }} {{ form.companions + 1 === 1 ? 'persona' : 'personas' }}
                 </p>
 
-                <!-- Nombres de acompañantes -->
                 <Transition name="fade">
                   <div v-if="form.companions > 0" class="mt-3 space-y-2">
                     <p class="text-[11px] text-white/40 text-center mb-1">Escribe el nombre de cada acompañante (opcional)</p>
@@ -225,7 +212,6 @@
                 </Transition>
               </div>
 
-              <!-- Error de envío -->
               <Transition name="fade">
                 <div v-if="submitError" class="flex items-center gap-2 p-3 rounded-xl bg-red-500/10 border border-red-500/20">
                   <svg class="w-4 h-4 text-red-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
@@ -236,7 +222,6 @@
               </Transition>
             </div>
 
-            <!-- Botón -->
             <div class="px-6 pb-6">
               <button
                 type="button"
@@ -256,11 +241,9 @@
         </div>
       </Transition>
 
-      <!-- PASO 2: Invitación generada -->
       <Transition name="slide-up">
         <div v-if="step === 'success' && result" class="w-full max-w-sm flex flex-col gap-5">
 
-          <!-- Logo Rével -->
           <div class="text-center">
             <div class="w-11 h-11 rounded-xl bg-gold-gradient mx-auto mb-2 flex items-center justify-center shadow-gold">
               <span class="font-display font-bold text-revel-black text-xl">R</span>
@@ -268,10 +251,8 @@
             <span class="font-display text-sm font-semibold text-white/50 tracking-widest uppercase">Rével</span>
           </div>
 
-          <!-- Card de la invitación -->
           <div class="glass rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
 
-            <!-- Header -->
             <div class="px-6 pt-6 pb-4 text-center border-b border-white/8">
               <p class="text-revel-gold/70 text-[11px] font-semibold uppercase tracking-widest mb-3">
                 {{ isBusiness ? 'Registro confirmado' : 'Invitación especial' }}
@@ -282,7 +263,6 @@
               <p class="text-revel-gold text-sm">{{ formatDate(result.event.date) }}</p>
             </div>
 
-            <!-- Nombre del invitado -->
             <div class="px-6 py-5 text-center border-b border-white/8">
               <p class="text-white/50 text-xs mb-1">Estimado/a</p>
               <p class="font-display text-2xl font-bold text-white">{{ result.guest.name }}</p>
@@ -294,10 +274,8 @@
               </p>
             </div>
 
-            <!-- Detalles del evento -->
             <div class="px-6 py-5 space-y-3">
 
-              <!-- Fecha y hora -->
               <div class="flex items-start gap-3">
                 <div class="w-8 h-8 rounded-lg bg-revel-gold/10 flex items-center justify-center flex-shrink-0 mt-0.5">
                   <svg class="w-4 h-4 text-revel-gold" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
@@ -311,7 +289,6 @@
                 </div>
               </div>
 
-              <!-- Lugar -->
               <div class="flex items-start gap-3">
                 <div class="w-8 h-8 rounded-lg bg-revel-gold/10 flex items-center justify-center flex-shrink-0 mt-0.5">
                   <svg class="w-4 h-4 text-revel-gold" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
@@ -338,7 +315,6 @@
                 </div>
               </div>
 
-              <!-- Iglesia (si aplica) -->
               <div v-if="result.event.churchName || result.event.churchAddress" class="flex items-start gap-3">
                 <div class="w-8 h-8 rounded-lg bg-revel-gold/10 flex items-center justify-center flex-shrink-0 mt-0.5">
                   <svg class="w-4 h-4 text-revel-gold" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
@@ -354,7 +330,6 @@
 
             </div>
 
-            <!-- QR titular -->
             <div class="px-6 pb-5">
               <div class="flex flex-col items-center gap-3 p-4 rounded-2xl bg-revel-gold/6 border border-revel-gold/20">
                 <p class="text-[11px] text-revel-gold/60 font-semibold uppercase tracking-widest">Tu código de acceso</p>
@@ -374,7 +349,6 @@
               </div>
             </div>
 
-            <!-- QRs de acompañantes -->
             <div v-if="result.companionResults?.length" class="px-6 pb-5 space-y-3">
               <p class="text-[11px] text-white/40 font-semibold uppercase tracking-widest text-center">
                 Códigos de acompañantes
@@ -406,7 +380,6 @@
               </div>
             </div>
 
-            <!-- Botones de acción -->
             <div class="px-6 pb-6 flex flex-col gap-2">
               <NuxtLink
                 :to="`/confirmar/${result.code}`"
@@ -429,7 +402,6 @@
             </div>
           </div>
 
-          <!-- Nota de guardado -->
           <p class="text-center text-white/25 text-xs px-4">
             Guarda esta pantalla o toma capturas. Cada QR es la entrada individual de cada persona.
           </p>

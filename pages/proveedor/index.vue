@@ -1,10 +1,9 @@
 <template>
   <div class="h-screen flex flex-col bg-revel-black overflow-hidden">
 
-    <!-- Header -->
     <header class="flex-shrink-0 border-b border-white/6 bg-revel-gray-dark px-5 py-3 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <!-- Back button on mobile when chat is open -->
+
         <button
           v-if="mobileShowChat"
           class="md:hidden w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-white/60 hover:text-white transition-all mr-1"
@@ -19,7 +18,7 @@
         <span class="hidden sm:inline text-white/25 text-sm">/ Portal Proveedor</span>
       </div>
       <div class="flex items-center gap-3">
-        <!-- Unread badge total -->
+
         <div v-if="totalUnread > 0" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-500/15 border border-red-500/25">
           <span class="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse"/>
           <span class="text-xs text-red-400 font-medium">{{ totalUnread }} sin leer</span>
@@ -37,15 +36,13 @@
       </div>
     </header>
 
-    <!-- Body: sidebar + chat -->
     <div class="flex-1 flex overflow-hidden">
 
-      <!-- LEFT SIDEBAR -->
       <div
         class="flex-shrink-0 border-r border-white/8 flex flex-col overflow-hidden bg-revel-gray-dark/50"
         :class="mobileShowChat ? 'hidden md:flex md:w-80' : 'flex w-full md:w-80'"
       >
-        <!-- Profile compact -->
+
         <div v-if="profile" class="px-4 py-4 border-b border-white/6 flex-shrink-0">
           <div class="flex items-center gap-3">
             <div
@@ -67,13 +64,11 @@
           </div>
         </div>
 
-        <!-- Sin perfil -->
         <div v-else-if="!loading" class="px-4 py-6 text-center border-b border-white/6 flex-shrink-0">
           <p class="text-white/50 text-xs">Sin perfil vinculado</p>
           <p class="text-white/25 text-[10px] mt-0.5">Contacta al administrador</p>
         </div>
 
-        <!-- Conversaciones header -->
         <div class="px-4 py-3 flex items-center justify-between flex-shrink-0">
           <p class="text-xs font-semibold text-white/40 uppercase tracking-wider">Conversaciones</p>
           <button
@@ -88,12 +83,10 @@
           </button>
         </div>
 
-        <!-- Loading skeleton -->
         <div v-if="loading" class="px-3 space-y-2 flex-1">
           <div v-for="i in 3" :key="i" class="h-16 shimmer rounded-xl"/>
         </div>
 
-        <!-- Sin bookings -->
         <div v-else-if="!bookings.length" class="flex-1 flex flex-col items-center justify-center px-4 py-8 text-center">
           <svg class="w-8 h-8 text-white/15 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
@@ -101,7 +94,6 @@
           <p class="text-white/40 text-xs">No tienes eventos asignados.</p>
         </div>
 
-        <!-- Lista de bookings -->
         <div v-else class="flex-1 overflow-y-auto px-3 pb-3 space-y-1">
           <button
             v-for="b in bookings"
@@ -113,17 +105,16 @@
             @click="openChat(b)"
           >
             <div class="flex items-start gap-2.5">
-              <!-- Fecha compacta -->
+
               <div class="flex-shrink-0 w-10 text-center pt-0.5">
                 <p class="text-base font-bold leading-none" :class="chatBooking?.id === b.id ? 'text-revel-gold' : 'text-white/70'">{{ dayOf(b.eventDate) }}</p>
                 <p class="text-[9px] text-white/30 uppercase tracking-wide">{{ monthOf(b.eventDate) }}</p>
               </div>
 
-              <!-- Info -->
               <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-2">
                   <p class="text-sm font-medium text-white truncate flex-1">{{ b.event?.name ?? 'Evento' }}</p>
-                  <!-- Unread badge -->
+
                   <span
                     v-if="unreadCounts[b.id]"
                     class="flex-shrink-0 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[9px] font-bold flex items-center justify-center"
@@ -142,14 +133,13 @@
         </div>
       </div>
 
-      <!-- RIGHT: Chat area -->
       <div
         class="flex-1 flex flex-col overflow-hidden"
         :class="mobileShowChat ? 'flex' : 'hidden md:flex'"
       >
-        <!-- Chat inline -->
+
         <template v-if="chatBooking">
-          <!-- Booking actions bar -->
+
           <div class="flex-shrink-0 px-4 py-2 border-b border-white/6 bg-revel-gray-dark/30 flex items-center gap-3">
             <div class="flex-1 flex items-center gap-3 min-w-0">
               <span :class="supplierStatusClass(chatBooking.supplierStatus ?? 'PENDING')" class="text-xs px-2.5 py-1 rounded-xl border font-medium flex-shrink-0">
@@ -157,7 +147,7 @@
               </span>
               <p class="text-xs text-white/30 truncate hidden sm:block">{{ chatBooking.event?.venue }}</p>
             </div>
-            <!-- Toggle detalles -->
+
             <button
               class="p-1.5 rounded-lg transition-all flex-shrink-0"
               :class="showEventDetails ? 'bg-revel-gold/15 text-revel-gold' : 'bg-white/5 hover:bg-white/10 text-white/40 hover:text-white/70'"
@@ -192,17 +182,15 @@
             </button>
           </div>
 
-          <!-- Panel de detalles del evento (desplegable) -->
           <Transition name="event-details">
             <div v-if="showEventDetails" class="flex-shrink-0 border-b border-white/6 bg-revel-black/40 overflow-hidden">
               <div class="px-4 py-3 grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-2.5">
-                <!-- Nombre del evento -->
+
                 <div class="col-span-2 sm:col-span-3">
                   <p class="text-[9px] font-semibold text-white/25 uppercase tracking-wider mb-0.5">Evento</p>
                   <p class="text-sm font-semibold text-white">{{ chatBooking.event?.name ?? '—' }}</p>
                 </div>
 
-                <!-- Fecha de asistencia -->
                 <div>
                   <p class="text-[9px] font-semibold text-white/25 uppercase tracking-wider mb-0.5">Tu fecha</p>
                   <div class="flex items-center gap-1.5">
@@ -213,7 +201,6 @@
                   </div>
                 </div>
 
-                <!-- Lugar -->
                 <div v-if="chatBooking.event?.venue">
                   <p class="text-[9px] font-semibold text-white/25 uppercase tracking-wider mb-0.5">Lugar</p>
                   <div class="flex items-center gap-1.5">
@@ -224,13 +211,11 @@
                   </div>
                 </div>
 
-                <!-- Tipo de evento -->
                 <div v-if="chatBooking.event?.type">
                   <p class="text-[9px] font-semibold text-white/25 uppercase tracking-wider mb-0.5">Tipo</p>
                   <p class="text-xs text-white/70">{{ chatBooking.event.type }}</p>
                 </div>
 
-                <!-- Costo acordado -->
                 <div>
                   <p class="text-[9px] font-semibold text-white/25 uppercase tracking-wider mb-0.5">Tu pago</p>
                   <div class="flex items-center gap-1.5">
@@ -241,7 +226,6 @@
                   </div>
                 </div>
 
-                <!-- Estado del booking -->
                 <div>
                   <p class="text-[9px] font-semibold text-white/25 uppercase tracking-wider mb-0.5">Estado</p>
                   <span :class="statusClass(chatBooking.status)" class="inline-flex items-center px-1.5 py-px rounded text-[9px] font-medium">
@@ -249,7 +233,6 @@
                   </span>
                 </div>
 
-                <!-- Dirección del venue -->
                 <div v-if="chatBooking.event?.venueAddress" class="col-span-2 sm:col-span-3">
                   <p class="text-[9px] font-semibold text-white/25 uppercase tracking-wider mb-0.5">Dirección</p>
                   <a
@@ -266,7 +249,6 @@
                   <p v-else class="text-xs text-white/50">{{ chatBooking.event.venueAddress }}</p>
                 </div>
 
-                <!-- Notas del organizador -->
                 <div v-if="chatBooking.notes" class="col-span-2 sm:col-span-3">
                   <p class="text-[9px] font-semibold text-white/25 uppercase tracking-wider mb-0.5">Notas del organizador</p>
                   <p class="text-xs text-white/60 leading-relaxed bg-white/[0.03] border border-white/6 rounded-lg px-3 py-2">{{ chatBooking.notes }}</p>
@@ -283,7 +265,6 @@
           />
         </template>
 
-        <!-- Empty state -->
         <div v-else class="flex-1 flex flex-col items-center justify-center text-center px-8">
           <div class="w-16 h-16 rounded-2xl bg-revel-gold/5 border border-revel-gold/10 flex items-center justify-center mb-4">
             <svg class="w-8 h-8 text-revel-gold/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -296,7 +277,6 @@
       </div>
     </div>
 
-    <!-- Modal agregar/editar booking -->
     <UiModal v-model="showModal" :title="editingId ? 'Editar evento' : 'Agregar fecha de evento'">
       <div class="space-y-4">
         <div v-if="!editingId">
@@ -399,7 +379,6 @@ const showModal = ref(false)
 const saving = ref(false)
 const editingId = ref('')
 
-// Chat
 const chatBooking = ref<SupplierBooking | null>(null)
 const mobileShowChat = ref(false)
 const showEventDetails = ref(false)
@@ -431,7 +410,7 @@ async function fetchUnread() {
     unreadInitialized = true
 
     if (hasNew) notifyNewMessage()
-  } catch { /* silent */ }
+  } catch {  }
 }
 
 function notifyNewMessage() {
@@ -578,14 +557,12 @@ async function handleLogout() {
   await doLogout()
 }
 
-// Actualizar título de pestaña
 watch(totalUnread, (count) => {
   if (typeof document !== 'undefined') {
     document.title = count > 0 ? `(${count}) Rével` : 'Rével'
   }
 })
 
-// Limpiar badge y detalles al cambiar de booking
 watch(chatBooking, (b) => {
   if (b) {
     unreadCounts.value[b.id] = 0
@@ -608,7 +585,6 @@ onMounted(async () => {
     events.value = (eRes as { data: Event[] }).data.map(e => ({ id: e.id, name: e.name, date: e.date }))
     profile.value = meRes.data
 
-    // Abrir el primer booking con mensajes automáticamente en desktop
     if (bRes.data.length && typeof window !== 'undefined' && window.innerWidth >= 768) {
       chatBooking.value = bRes.data[0]
     }

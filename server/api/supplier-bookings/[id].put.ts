@@ -23,7 +23,6 @@ export default defineEventHandler(async (event) => {
   const existing = await prisma.supplierBooking.findUnique({ where: { id }, include: { supplier: true } })
   if (!existing) throw createError({ statusCode: 404, message: 'Booking no encontrado' })
 
-  // Supplier solo puede editar sus propias bookings
   if (caller.role === 'SUPPLIER') {
     if (existing.supplier.supplierUserId !== caller.userId) {
       throw createError({ statusCode: 403, message: 'Sin permisos' })

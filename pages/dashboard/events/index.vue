@@ -1,6 +1,6 @@
 <template>
   <div>
-    
+
     <div class="flex items-center justify-between mb-8">
       <div>
         <h2 class="font-display text-2xl font-bold text-white mb-1">Eventos</h2>
@@ -13,7 +13,6 @@
         Nuevo evento
       </NuxtLink>
     </div>
-
 
     <div class="flex flex-wrap items-center gap-3 mb-6">
       <div class="flex items-center gap-1 glass rounded-xl p-1">
@@ -45,7 +44,6 @@
       </div>
     </div>
 
-    <!-- Aviso de archivados -->
     <div v-if="activeFilter === 'FINISHED'" class="flex items-center gap-3 p-4 rounded-xl border border-white/8 bg-white/3 mb-6">
       <svg class="w-5 h-5 text-white/30 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
@@ -54,7 +52,6 @@
         Eventos archivados — registro histórico de eventos que ya pasaron. Se archivan automáticamente al día siguiente de su fecha.
       </p>
     </div>
-
 
     <div v-if="loading && !eventsStore.events.length" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
       <div v-for="i in 6" :key="i" class="h-52 shimmer rounded-2xl" />
@@ -85,14 +82,12 @@
             <span class="absolute bottom-2 left-3 text-[10px] font-semibold uppercase tracking-widest text-white/80">{{ eventConfig(event.type).label }}</span>
           </div>
 
-          <!-- Badge de estado -->
           <div class="absolute top-3 right-3">
             <UiBadge :variant="statusVariant(event.status)" dot>
               {{ statusLabel(event.status) }}
             </UiBadge>
           </div>
 
-          <!-- Icono de archivo para eventos finalizados -->
           <div v-if="event.status === 'FINISHED'" class="absolute top-3 left-3">
             <div class="w-6 h-6 rounded-lg bg-black/50 backdrop-blur-sm flex items-center justify-center">
               <svg class="w-3.5 h-3.5 text-white/60" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
@@ -101,7 +96,6 @@
             </div>
           </div>
 
-          <!-- Botón eliminar (solo admin) -->
           <button
             v-if="authStore.isAdmin"
             class="absolute bottom-3 right-3 w-7 h-7 rounded-lg bg-black/60 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-200 hover:bg-red-500/80 z-10"
@@ -113,7 +107,6 @@
             </svg>
           </button>
         </div>
-
 
         <div class="p-4">
           <h3 class="font-display text-base font-semibold text-white mb-1 truncate">{{ event.name }}</h3>
@@ -162,7 +155,6 @@
       </NuxtLink>
     </div>
 
-    
     <UiConfirm
       v-model="showDeleteConfirm"
       title="Eliminar evento"

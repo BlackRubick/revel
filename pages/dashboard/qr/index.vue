@@ -5,12 +5,10 @@
       <p class="text-white/45 text-sm">Escanea el código QR del invitado para registrar su entrada</p>
     </div>
 
-    
     <div class="card-revel overflow-hidden mb-4">
       <div class="relative bg-black">
         <div id="qr-reader" class="w-full" style="min-height: 280px;" />
 
-        
         <div v-if="cameraActive" class="absolute inset-0 pointer-events-none flex items-center justify-center">
           <div class="relative w-52 h-52">
             <span class="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-revel-gold rounded-tl-lg" />
@@ -21,7 +19,6 @@
           </div>
         </div>
 
-        
         <div v-if="!cameraActive" class="flex flex-col items-center justify-center py-14 gap-4">
           <div class="w-16 h-16 rounded-2xl bg-revel-gold/10 flex items-center justify-center text-revel-gold">
             <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
@@ -43,7 +40,6 @@
       </div>
     </div>
 
-    
     <div class="card-revel p-4">
       <p class="text-xs text-white/40 mb-2 font-medium uppercase tracking-wider">O ingresa el código manualmente</p>
       <div class="flex gap-2">
@@ -59,22 +55,19 @@
     </div>
   </div>
 
-  
   <Teleport to="body">
     <Transition name="modal-fade">
       <div v-if="result" class="fixed inset-0 z-50 flex items-center justify-center p-4" @click.self="closeResult">
-        
+
         <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" @click="closeResult" />
 
-        
         <Transition name="modal-pop">
           <div v-if="result" class="relative w-full max-w-sm z-10">
-            
+
             <div :class="['rounded-2xl overflow-hidden shadow-2xl border', result.valid ? 'border-green-500/30' : result.duplicate ? 'border-yellow-500/30' : 'border-red-500/30']" style="background: #121212;">
 
-              
               <div :class="['px-6 py-5 flex flex-col items-center text-center gap-3', result.valid ? 'bg-green-500/10' : result.duplicate ? 'bg-yellow-500/10' : 'bg-red-500/10']">
-                
+
                 <div :class="['w-16 h-16 rounded-2xl flex items-center justify-center', result.valid ? 'bg-green-500/20' : result.duplicate ? 'bg-yellow-500/20' : 'bg-red-500/20']">
                   <svg v-if="result.valid" class="w-8 h-8 text-green-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
@@ -96,9 +89,8 @@
                 </div>
               </div>
 
-              
               <div v-if="result.data?.guest" class="px-6 py-5 space-y-4">
-                
+
                 <div class="flex items-center gap-4">
                   <div class="w-14 h-14 rounded-full bg-revel-gold/15 flex items-center justify-center text-revel-gold text-2xl font-bold flex-shrink-0">
                     {{ result.data.guest.name?.[0]?.toUpperCase() }}
@@ -109,7 +101,6 @@
                   </div>
                 </div>
 
-                
                 <div class="grid grid-cols-2 gap-3">
                   <div class="col-span-2 p-3 rounded-xl bg-white/4 border border-white/6">
                     <p class="text-[10px] text-white/35 uppercase tracking-wider mb-1">Evento</p>
@@ -127,7 +118,6 @@
                 </div>
               </div>
 
-              
               <div class="px-6 pb-5">
                 <button
                   :class="['w-full py-3 rounded-xl text-sm font-semibold transition-all', result.valid ? 'bg-green-500/20 text-green-400 hover:bg-green-500/30' : result.duplicate ? 'bg-yellow-500/20 text-yellow-400 hover:bg-yellow-500/30' : 'bg-red-500/20 text-red-400 hover:bg-red-500/30']"

@@ -1,29 +1,27 @@
 <template>
-  <!-- Academia / Laurel — ideal para Graduación -->
+
   <div class="min-h-screen relative overflow-hidden" style="background:linear-gradient(160deg,#0F1C3F 0%,#1A2F5A 60%,#0F2040 100%)">
-    <!-- Laurel SVG decorativo -->
+
     <svg class="absolute top-12 left-1/2 -translate-x-1/2 w-64 opacity-25" viewBox="0 0 260 80" fill="none">
-      <!-- Ramas de laurel izquierda -->
+
       <path d="M130 40 C110 40, 95 30, 80 20" stroke="#C9A84C" stroke-width="2"/>
       <ellipse cx="88" cy="23" rx="14" ry="7" fill="#5C7A4E" transform="rotate(-25 88 23)" opacity="0.8"/>
       <ellipse cx="74" cy="31" rx="13" ry="6.5" fill="#4A6B3E" transform="rotate(-40 74 31)" opacity="0.8"/>
       <ellipse cx="62" cy="40" rx="13" ry="6" fill="#5C7A4E" transform="rotate(-55 62 40)" opacity="0.8"/>
       <ellipse cx="52" cy="50" rx="12" ry="6" fill="#4A6B3E" transform="rotate(-65 52 50)" opacity="0.7"/>
-      <!-- Ramas de laurel derecha -->
+
       <path d="M130 40 C150 40, 165 30, 180 20" stroke="#C9A84C" stroke-width="2"/>
       <ellipse cx="172" cy="23" rx="14" ry="7" fill="#5C7A4E" transform="rotate(25 172 23)" opacity="0.8"/>
       <ellipse cx="186" cy="31" rx="13" ry="6.5" fill="#4A6B3E" transform="rotate(40 186 31)" opacity="0.8"/>
       <ellipse cx="198" cy="40" rx="13" ry="6" fill="#5C7A4E" transform="rotate(55 198 40)" opacity="0.8"/>
       <ellipse cx="208" cy="50" rx="12" ry="6" fill="#4A6B3E" transform="rotate(65 208 50)" opacity="0.7"/>
-      <!-- Lazo inferior -->
+
       <path d="M110 60 C120 70, 130 72, 140 70 C150 68, 155 60, 150 58" stroke="#C9A84C" stroke-width="1.5" fill="none"/>
       <path d="M150 58 C148 55, 140 54, 130 56 C120 58, 112 62, 110 60" stroke="#C9A84C" stroke-width="1.5" fill="none"/>
     </svg>
 
-    <!-- Estrellas de fondo -->
     <div class="absolute inset-0" style="background-image:radial-gradient(circle,rgba(201,168,76,0.15) 1px,transparent 1px);background-size:30px 30px"/>
 
-    <!-- Líneas superiores -->
     <svg class="absolute top-0 left-0 w-full" viewBox="0 0 400 40" fill="none">
       <line x1="0" y1="6" x2="400" y2="6" stroke="#C9A84C" stroke-width="0.8" opacity="0.6"/>
       <line x1="0" y1="12" x2="400" y2="12" stroke="#C9A84C" stroke-width="2" opacity="0.9"/>
@@ -39,7 +37,7 @@
       <div v-if="event.coverImage" class="w-full max-w-sm rounded-xl overflow-hidden mb-8 shadow-2xl" style="height:200px;border:1px solid rgba(201,168,76,0.3)">
         <img :src="event.coverImage" class="w-full h-full object-cover" />
       </div>
-      <!-- Diploma SVG si no hay foto -->
+
       <svg v-else width="60" height="60" viewBox="0 0 60 60" fill="none" class="mb-6 opacity-70">
         <rect x="5" y="10" width="50" height="38" rx="3" stroke="#C9A84C" stroke-width="2" fill="none"/>
         <line x1="12" y1="22" x2="48" y2="22" stroke="#C9A84C" stroke-width="1.5" opacity="0.7"/>
@@ -78,7 +76,7 @@
           <div><p class="text-xs" style="color:#C9A84C">Mesa asignada</p><p class="text-sm font-bold" style="color:#F5E6C8">{{ guest.table.name }}</p></div>
         </div>
       </div>
-      <div class="w-full max-w-sm flex flex-col gap-2">      <!-- QR -->
+      <div class="w-full max-w-sm flex flex-col gap-2">
       <div class="w-full max-w-sm flex flex-col items-center gap-2 mb-5">
         <img v-if="qrImage" :src="qrImage" class="w-36 h-36 rounded-2xl object-contain" style="border:2px solid rgba(201,168,76,0.4);background:#fff;padding:6px" />
         <div v-else class="w-36 h-36 rounded-2xl flex items-center justify-center" style="border:2px solid rgba(201,168,76,0.3);background:rgba(201,168,76,0.04)"><svg width="100" height="100" viewBox="0 0 100 100" fill="#C9A84C"><rect x="4" y="4" width="28" height="28" rx="3" fill="none" stroke="#C9A84C" stroke-width="3"/><rect x="10" y="10" width="16" height="16" rx="1"/><rect x="68" y="4" width="28" height="28" rx="3" fill="none" stroke="#C9A84C" stroke-width="3"/><rect x="74" y="10" width="16" height="16" rx="1"/><rect x="4" y="68" width="28" height="28" rx="3" fill="none" stroke="#C9A84C" stroke-width="3"/><rect x="10" y="74" width="16" height="16" rx="1"/><rect x="40" y="4" width="4" height="4"/><rect x="48" y="4" width="4" height="4"/><rect x="56" y="4" width="4" height="4"/><rect x="40" y="12" width="4" height="4"/><rect x="56" y="12" width="8" height="4"/><rect x="40" y="20" width="8" height="4"/><rect x="56" y="20" width="4" height="4"/><rect x="40" y="40" width="4" height="4"/><rect x="48" y="36" width="4" height="4"/><rect x="56" y="40" width="4" height="4"/><rect x="40" y="48" width="8" height="4"/><rect x="68" y="36" width="4" height="4"/><rect x="76" y="36" width="8" height="4"/><rect x="68" y="44" width="8" height="4"/><rect x="4" y="40" width="4" height="4"/><rect x="12" y="36" width="8" height="4"/><rect x="4" y="48" width="8" height="4"/><rect x="40" y="68" width="4" height="4"/><rect x="48" y="68" width="8" height="4"/><rect x="44" y="76" width="4" height="4"/><rect x="60" y="76" width="4" height="4"/><rect x="40" y="84" width="8" height="4"/><rect x="40" y="92" width="4" height="4"/></svg></div>

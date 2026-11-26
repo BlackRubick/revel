@@ -24,7 +24,6 @@
         </p>
       </div>
 
-      
       <div class="animate-on-scroll relative max-w-4xl mx-auto">
 
         <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 w-24 h-6 rounded-b-lg"
@@ -35,7 +34,6 @@
         <div class="rounded-2xl overflow-hidden shadow-[0_32px_80px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.08)]"
           style="background: #111">
 
-          
           <div class="flex items-center justify-between px-5 py-3"
             style="background: #0a0a0a; border-bottom: 1px solid rgba(255,255,255,0.05)">
             <div class="flex items-center gap-2">
@@ -57,7 +55,6 @@
             </div>
           </div>
 
-          
           <div class="relative p-6" style="background: #0d0d0d; min-height: 380px">
 
             <div class="absolute top-5 left-1/2 -translate-x-1/2 text-center z-10">
@@ -71,7 +68,6 @@
               </div>
             </div>
 
-            
             <div class="grid grid-cols-4 gap-2.5 pt-16">
               <div v-for="(photo, i) in screenPhotos" :key="i"
                 :class="['rounded-xl overflow-hidden relative', photo.span ? 'col-span-2 row-span-2' : '']"
@@ -108,7 +104,6 @@
           style="background: radial-gradient(ellipse, #d4af37 0%, transparent 65%)" />
       </div>
 
-      
       <div class="grid sm:grid-cols-3 gap-5 mt-16 animate-on-scroll">
         <div v-for="feat in projectionFeats" :key="feat.title"
           class="text-center p-6 rounded-2xl border border-white/[0.06]"

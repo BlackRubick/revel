@@ -1,7 +1,6 @@
 <template>
   <section class="relative min-h-screen flex flex-col items-center justify-center">
 
-    
     <div class="absolute inset-0 overflow-hidden pointer-events-none">
       <div class="absolute top-[-20%] left-1/2 -translate-x-1/2 w-[1000px] h-[1000px] rounded-full"
         style="background: radial-gradient(circle, rgba(212,175,55,0.09) 0%, transparent 70%); animation: glow-pulse 6s ease-in-out infinite;" />
@@ -13,14 +12,11 @@
         style="background: radial-gradient(circle, rgba(212,175,55,0.04) 0%, transparent 60%); animation: float2 10s ease-in-out infinite; animation-delay: 2s" />
     </div>
 
-    
     <div class="absolute inset-0 opacity-[0.018] pointer-events-none"
       style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 512 512%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.75%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/%3E%3C/svg%3E'); background-size: 200px 200px" />
 
-    
     <div class="relative z-10 max-w-6xl mx-auto px-6 lg:px-8 pt-32 pb-20 text-center">
 
-      
       <div ref="el0" class="inline-flex items-center gap-2.5 mb-10 opacity-0 translate-y-6">
         <div class="flex items-center gap-2 bg-white/[0.05] border border-revel-gold/25 rounded-full pl-1 pr-4 py-1">
           <span class="flex h-5 w-5 items-center justify-center rounded-full bg-revel-gold/20">
@@ -32,7 +28,6 @@
         </div>
       </div>
 
-      
       <h1 ref="el1" class="opacity-0 translate-y-8">
         <span class="block font-display text-[clamp(3rem,8vw,6.5rem)] font-bold text-white leading-[1.02] tracking-[-0.02em] mb-2">
           Organiza el evento
@@ -43,13 +38,11 @@
         </span>
       </h1>
 
-      
       <p ref="el2" class="mt-8 text-[1.2rem] sm:text-[1.35rem] text-white/50 max-w-2xl mx-auto leading-[1.7] font-light opacity-0 translate-y-6">
-        Gestión de invitados, mesas, confirmaciones y álbum digital 
+        Gestión de invitados, mesas, confirmaciones y álbum digital
         todo en una sola plataforma diseñada para los momentos que importan.
       </p>
 
-      
       <div ref="el3" class="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4 opacity-0 translate-y-6">
         <a
           href="#planes"
@@ -77,7 +70,6 @@
         </a>
       </div>
 
-      
       <div ref="el4" class="mt-20 opacity-0 translate-y-6">
         <div class="inline-flex flex-col sm:flex-row items-center gap-0 sm:gap-0 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08] bg-white/[0.03] border border-white/[0.07] rounded-2xl overflow-hidden backdrop-blur-sm">
           <div v-for="(stat, i) in stats" :key="stat.label" class="flex flex-col items-center px-10 py-6">
@@ -95,7 +87,6 @@
       </div>
     </div>
 
-    
     <div ref="el5" class="relative z-10 w-full max-w-5xl mx-auto px-6 pb-28 opacity-0 translate-y-10">
       <div class="grid grid-cols-3 gap-4 sm:gap-6">
         <div
@@ -110,7 +101,7 @@
           <div class="mb-3 text-revel-gold" v-html="card.svg" />
           <div class="text-xs font-semibold text-white/70 mb-0.5">{{ card.label }}</div>
           <div class="text-xs text-white/30">{{ card.sub }}</div>
-          
+
           <div v-if="card.progress" class="mt-3 h-1 bg-white/[0.06] rounded-full overflow-hidden">
             <div
               class="h-full rounded-full"
@@ -125,7 +116,6 @@
       </div>
     </div>
 
-    
     <div class="absolute bottom-0 left-0 right-0 h-24 pointer-events-none"
       style="background: linear-gradient(to bottom, transparent, #0a0a0a)" />
   </section>

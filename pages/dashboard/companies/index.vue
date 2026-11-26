@@ -89,7 +89,6 @@
       </table>
     </div>
 
-    <!-- Modal: Nueva empresa -->
     <UiModal v-model="showAddModal" size="lg">
       <template #header>
         <div class="flex items-center gap-3">
@@ -107,7 +106,7 @@
 
       <form @submit.prevent="createCompany">
         <div class="grid grid-cols-2 gap-4">
-          <!-- Columna empresa -->
+
           <div class="rounded-xl bg-white/[0.03] border border-white/8 p-4 space-y-3">
             <div class="flex items-center gap-2 mb-4">
               <div class="w-7 h-7 rounded-lg bg-revel-gold/10 flex items-center justify-center flex-shrink-0">
@@ -148,7 +147,6 @@
             </UiInput>
           </div>
 
-          <!-- Columna encargado -->
           <div class="rounded-xl bg-white/[0.03] border border-white/8 p-4 space-y-3">
             <div class="flex items-center gap-2 mb-4">
               <div class="w-7 h-7 rounded-lg bg-blue-500/10 flex items-center justify-center flex-shrink-0">
@@ -195,7 +193,6 @@
       </template>
     </UiModal>
 
-    <!-- Modal: Editar empresa -->
     <UiModal v-model="showEditModal">
       <template #header>
         <div class="flex items-center gap-3">
@@ -281,7 +278,6 @@
       </template>
     </UiModal>
 
-    <!-- Modal: Confirmar eliminar -->
     <UiModal v-model="showDeleteModal" title="Eliminar empresa">
       <div class="text-center py-2">
         <div class="w-14 h-14 rounded-2xl bg-red-500/10 flex items-center justify-center mx-auto mb-4">

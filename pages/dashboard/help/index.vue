@@ -5,7 +5,6 @@
       <p class="text-white/45 text-sm">Todo lo que necesitas saber para usar Rével sin complicaciones</p>
     </div>
 
-    <!-- Buscador -->
     <div class="relative mb-6">
       <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
@@ -18,7 +17,6 @@
       />
     </div>
 
-    <!-- Filtros por categoría -->
     <div class="flex flex-wrap gap-2 mb-8">
       <button
         v-for="cat in categories"
@@ -33,7 +31,6 @@
       </button>
     </div>
 
-    <!-- Sin resultados -->
     <div v-if="filteredItems.length === 0" class="text-center py-16">
       <div class="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center mx-auto mb-3">
         <svg class="w-6 h-6 text-white/20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
@@ -44,7 +41,6 @@
       <button class="text-revel-gold text-sm mt-2 hover:underline" @click="search = ''">Limpiar búsqueda</button>
     </div>
 
-    <!-- Preguntas agrupadas por categoría -->
     <div v-else class="space-y-8">
       <div v-for="cat in visibleCategories" :key="cat.id">
         <h3 class="font-display text-base font-semibold text-white mb-3">{{ cat.label }}</h3>
@@ -91,7 +87,6 @@
       </div>
     </div>
 
-    <!-- Footer -->
     <div class="mt-12 card-revel text-center py-8">
       <p class="text-white font-medium text-sm mb-1">¿No encontraste lo que buscabas?</p>
       <p class="text-white/40 text-xs">Contacta a tu administrador o escribe al soporte de Rével</p>
@@ -126,7 +121,7 @@ const categories = [
 ]
 
 const faqItems = [
-  // PRIMEROS PASOS
+
   {
     id: 'start-1',
     category: 'start',
@@ -142,7 +137,6 @@ const faqItems = [
     tip: 'Puedes ir completando la información poco a poco. No todo tiene que estar listo desde el principio.',
   },
 
-  // EVENTOS
   {
     id: 'events-1',
     category: 'events',
@@ -163,7 +157,6 @@ const faqItems = [
     answer: 'Ve a <strong class="text-white">Eventos</strong>, busca el evento que quieres cambiar y haz clic en él para abrirlo. Ahí verás un botón de <strong class="text-white">editar</strong>. Puedes cambiar el nombre, fecha, lugar, imagen de portada y más.',
   },
 
-  // INVITADOS
   {
     id: 'guests-1',
     category: 'guests',
@@ -184,7 +177,6 @@ const faqItems = [
     answer: 'El check-in es el registro de que un invitado llegó al evento. Cuando el invitado llega, alguien con el rol de <strong class="text-white">Escáner</strong> escanea su código QR en la entrada. El sistema lo marca automáticamente como "llegado" y puedes ver en tiempo real cuántas personas han entrado.',
   },
 
-  // MESAS
   {
     id: 'tables-1',
     category: 'tables',
@@ -205,7 +197,6 @@ const faqItems = [
     answer: 'El sistema te avisa cuando una mesa ya alcanzó su capacidad máxima. Así evitas poner más personas de las que caben en una mesa. Si necesitas más espacio, puedes aumentar la capacidad de la mesa o crear una nueva.',
   },
 
-  // ÁLBUM
   {
     id: 'album-1',
     category: 'album',
@@ -226,7 +217,6 @@ const faqItems = [
     answer: 'Sí. Entra al álbum de tu evento y haz clic en <strong class="text-white">"Descargar todo"</strong>. El sistema preparará un archivo comprimido con todas las fotos y la descarga empezará automáticamente en tu computadora. Puede tardar unos segundos si hay muchas fotos.',
   },
 
-  // QR
   {
     id: 'qr-1',
     category: 'qr',
@@ -247,7 +237,6 @@ const faqItems = [
     answer: 'La pantalla del evento es una vista especial que puedes proyectar en una pantalla grande dentro del salón. Muestra las fotos que van subiendo los invitados en tiempo real, mensajes y detalles del evento. Es una forma divertida de que todos vean las fotos durante la fiesta.',
   },
 
-  // USUARIOS Y ROLES
   {
     id: 'users-2',
     category: 'users',

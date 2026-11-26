@@ -12,7 +12,6 @@ const schema = z.object({
   email: z.string().trim().max(150).optional(),
 })
 
-// En eventos empresariales se piden los datos de contacto del asistente
 const businessSchema = z.object({
   company: z.string({ required_error: 'Escribe tu empresa o institución' }).trim().min(2, 'Escribe tu empresa o institución').max(150),
   phone: z.string({ required_error: 'Escribe tu teléfono' }).trim().refine(v => v.replace(/\D/g, '').length >= 10, 'Escribe un teléfono válido (10 dígitos)'),
@@ -62,11 +61,9 @@ export default defineEventHandler(async (event) => {
     contact = { ...parsedContact.data, email: parsedContact.data.email.toLowerCase() }
   }
 
-  // En empresariales cada asistente se registra por su cuenta, sin acompañantes
   const companionCount = isBusiness ? 0 : parsed.data.companions
   const companionNames = isBusiness ? [] : parsed.data.companionNames
 
-  // Social: un registro por nombre. Empresarial: un registro por correo
   const existing = await prisma.guest.findFirst({
     where: contact
       ? { eventId: ev.id, email: contact.email }
@@ -92,14 +89,12 @@ export default defineEventHandler(async (event) => {
     },
   })
 
-  // QR del invitado principal
   const guestCode = nanoid(16)
   const guestQrImage = await generateQR(`${config.public.appUrl}/confirmar/${guestCode}`)
   await prisma.qRCode.create({
     data: { eventId: ev.id, guestId: guest.id, type: 'GUEST', code: guestCode, qrImage: guestQrImage },
   })
 
-  // QR por cada acompañante nombrado
   const companionResults: { name: string; qrImage: string; code: string }[] = []
 
   const names = companionNames.slice(0, companionCount)

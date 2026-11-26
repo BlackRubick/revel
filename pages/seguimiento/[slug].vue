@@ -1,6 +1,6 @@
 <template>
   <div class="min-h-screen bg-revel-black">
-    <!-- Header -->
+
     <header class="border-b border-white/6 bg-revel-gray-dark px-6 py-4">
       <div class="max-w-2xl mx-auto flex items-center gap-3">
         <div class="w-8 h-8 rounded-lg bg-gold-gradient flex items-center justify-center shadow-gold flex-shrink-0">
@@ -10,7 +10,7 @@
           <span class="font-display text-lg font-semibold text-white">Rével</span>
           <span class="text-white/25 text-sm ml-2">/ Seguimiento del evento</span>
         </div>
-        <!-- Indicador live -->
+
         <div class="flex items-center gap-1.5">
           <div class="w-2 h-2 rounded-full bg-green-400 animate-pulse"/>
           <span class="text-xs text-white/40">En vivo</span>
@@ -19,14 +19,13 @@
     </header>
 
     <div class="max-w-2xl mx-auto px-6 py-8">
-      <!-- Loading -->
+
       <div v-if="loading" class="space-y-4">
         <div class="h-28 shimmer rounded-2xl"/>
         <div class="h-48 shimmer rounded-2xl"/>
         <div class="h-36 shimmer rounded-2xl"/>
       </div>
 
-      <!-- Error -->
       <div v-else-if="!data" class="text-center py-20">
         <svg class="w-16 h-16 text-white/10 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
@@ -36,7 +35,7 @@
       </div>
 
       <template v-else>
-        <!-- Info del evento -->
+
         <div class="card-revel p-6 mb-6">
           <div class="flex items-start gap-4">
             <div class="flex-1 min-w-0">
@@ -57,7 +56,7 @@
                 </span>
               </div>
             </div>
-            <!-- Porcentaje global -->
+
             <div class="text-center flex-shrink-0">
               <div class="relative w-16 h-16">
                 <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
@@ -85,7 +84,6 @@
           </div>
         </div>
 
-        <!-- Timeline de etapas -->
         <div class="mb-6">
           <h2 class="text-xs font-semibold text-white/40 uppercase tracking-widest mb-4">Etapas de preparación</h2>
 
@@ -94,7 +92,7 @@
           </div>
 
           <div v-else class="relative">
-            <!-- Línea vertical -->
+
             <div class="absolute left-5 top-5 bottom-5 w-px bg-white/8"/>
 
             <div class="space-y-2">
@@ -103,7 +101,7 @@
                 :key="stage.id"
                 class="relative flex items-start gap-4 pl-0"
               >
-                <!-- Ícono de estado -->
+
                 <div
                   class="relative z-10 w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 border-2 transition-all"
                   :class="stage.completedAt
@@ -121,7 +119,6 @@
                   <span v-else class="text-xs text-white/20 font-semibold">{{ idx + 1 }}</span>
                 </div>
 
-                <!-- Contenido -->
                 <div
                   class="flex-1 min-w-0 rounded-2xl px-4 py-3 mb-2 border transition-all"
                   :class="stage.completedAt
@@ -154,7 +151,6 @@
           </div>
         </div>
 
-        <!-- Estado de proveedores -->
         <div v-if="data.supplierBookings?.length">
           <h2 class="text-xs font-semibold text-white/40 uppercase tracking-widest mb-4">Proveedores del evento</h2>
           <div class="space-y-2">
@@ -184,7 +180,6 @@
           </div>
         </div>
 
-        <!-- Footer -->
         <div class="mt-10 text-center">
           <p class="text-xs text-white/20">Esta página se actualiza automáticamente en tiempo real</p>
           <p class="text-xs text-white/15 mt-1">Powered by Rével · revel-eventos.com.mx</p>

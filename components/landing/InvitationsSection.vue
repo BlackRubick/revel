@@ -9,7 +9,6 @@
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
       <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
 
-        
         <div class="animate-on-scroll">
           <div class="inline-flex items-center gap-2 mb-6">
             <div class="h-px w-8 bg-revel-gold" />
@@ -26,7 +25,6 @@
             WhatsApp en segundos y gestionan el RSVP de forma completamente automática.
           </p>
 
-          
           <div class="relative space-y-0">
             <div class="absolute left-4 top-5 bottom-5 w-px"
               style="background: linear-gradient(to bottom, rgba(212,175,55,0.5), rgba(212,175,55,0.05))" />
@@ -53,13 +51,11 @@
           </div>
         </div>
 
-        
         <div class="animate-on-scroll flex items-center justify-center">
           <div class="relative">
             <div class="relative w-72 rounded-[2.5rem] overflow-hidden border border-white/15 shadow-card"
               style="background: linear-gradient(180deg, #1a1a1a 0%, #111 100%)">
 
-              
               <div class="flex items-center justify-between px-6 py-3 text-[11px] text-white/40">
                 <span>9:41</span>
                 <div class="w-20 h-5 rounded-full bg-black flex items-center justify-center">
@@ -72,9 +68,8 @@
                 </div>
               </div>
 
-              
               <div class="px-4 pb-6 space-y-3">
-                
+
                 <div class="rounded-2xl overflow-hidden"
                   style="background: linear-gradient(135deg, #1e1a0a 0%, #2a2210 100%); border: 1px solid rgba(212,175,55,0.2)">
                   <div class="px-5 pt-5 pb-4 text-center">
@@ -91,14 +86,12 @@
                   </div>
                 </div>
 
-                
                 <div class="rounded-xl px-4 py-2.5 flex items-center gap-2"
                   style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07)">
                   <span class="text-xs text-white/35">Para:</span>
                   <span class="text-xs font-semibold text-white">María González</span>
                 </div>
 
-                
                 <div class="grid grid-cols-2 gap-2">
                   <button class="py-2.5 rounded-xl text-xs font-semibold text-[#0a0a0a] flex items-center justify-center gap-1.5"
                     style="background: linear-gradient(135deg, #d4af37, #f0d060)">
@@ -113,7 +106,6 @@
                   </button>
                 </div>
 
-                
                 <div class="space-y-1">
                   <div v-for="opt in phoneOptions" :key="opt.label"
                     class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition-colors cursor-pointer hover:bg-white/[0.04]"
@@ -128,7 +120,6 @@
               </div>
             </div>
 
-            
             <div class="absolute -top-4 -right-8 flex items-center gap-2.5 rounded-2xl px-4 py-2.5 shadow-card animate-float"
               style="background: rgba(10,10,10,0.9); border: 1px solid rgba(212,175,55,0.2); backdrop-filter: blur(12px); animation-delay: 0.5s">
               <div class="w-7 h-7 rounded-full bg-green-400/15 flex items-center justify-center text-green-400">
@@ -142,7 +133,6 @@
               </div>
             </div>
 
-            
             <div class="absolute -bottom-4 -left-6 flex items-center gap-2 rounded-2xl px-4 py-2.5 shadow-card animate-float"
               style="background: rgba(10,10,10,0.9); border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(12px); animation-delay: 2s">
               <div class="text-white/50">

@@ -1,14 +1,5 @@
-/**
- * Filtro de groserías para texto escrito por invitados (es-MX + inglés).
- * Se usa en el navegador (aviso inmediato) y en el servidor (validación real).
- *
- * Normaliza acentos, "leetspeak" (p3nd3j0, put@), letras repetidas (puuuto)
- * y letras separadas (p u t o / p.u.t.o) antes de comparar.
- */
-
-// Se comparan contra palabras completas ya normalizadas (ñ → ny).
 const WORD_PATTERNS: RegExp[] = [
-  // Español
+
   /^pendej\w*$/, /^pndj\w*$/, /^put[oa]s?$/, /^putit[oa]s?$/, /^putaz\w*$/, /^puter\w*$/, /^putis\w*$/,
   /^ching\w*$/, /^chingad\w*$/, /^chngd\w*$/, /^verg[oa]s?$/, /^vergu\w*$/, /^vrg$/,
   /^culer[oa]s?$/, /^culos?$/, /^cabron\w*$/, /^mamad\w*$/, /^mamon\w*$/, /^mames$/, /^mamar$/,
@@ -19,22 +10,19 @@ const WORD_PATTERNS: RegExp[] = [
   /^hijueputa\w*$/, /^hdp$/, /^hdtpm$/, /^ptm$/, /^alv$/, /^ctm$/, /^csm$/, /^ngd$/,
   /^estupid[oa]s?$/, /^idiotas?$/, /^imbecil\w*$/, /^tarad[oa]s?$/, /^pendejad\w*$/,
   /^gilipolla\w*$/, /^polla$/, /^verguero$/, /^encuerad[oa]s?$/, /^desnud[oa]s?$/,
-  // Inglés
+
   /^fuck\w*$/, /^fck\w*$/, /^shit\w*$/, /^bitch\w*$/, /^dicks?$/, /^cocks?$/, /^pussy$/, /^pusy$/,
   /^cunts?$/, /^whores?$/, /^sluts?$/, /^asshole\w*$/, /^ashole\w*$/, /^nigg\w*$/, /^niga\w*$/,
   /^fag\w*$/, /^porn\w*$/, /^nudes?$/, /^sexo?$/, /^xxx$/, /^boobs?$/, /^tits?$/, /^wtf$/, /^stfu$/,
-  // Odio
+
   /^nazis?$/, /^hitler$/,
 ]
 
-// Raíces largas e inequívocas que se buscan también con todo el texto pegado
-// ("ch1ng4d4m4dr3", "pen-de-jo"). Solo raíces sin falsos positivos comunes.
 const COMPACT_ROOTS = [
   'pendej', 'chingad', 'chingate', 'hijodeputa', 'hijueputa', 'hijadeputa', 'fuck', 'mierda',
   'culero', 'maricon', 'panocha', 'pinche', 'malparid', 'motherfuck', 'putamadre',
 ]
 
-// Palabras normales que algún patrón podría atrapar por error.
 const ALLOWED = new Set<string>(['computadora', 'disputa', 'reputacion'])
 
 const LEET: Record<string, string> = {
@@ -56,7 +44,7 @@ function collapseRepeats(word: string): string {
 
 function tokenize(normalized: string): string[] {
   const raw = normalized.split(/[^a-z]+/).filter(Boolean)
-  // Une letras sueltas consecutivas: "p u t o" → "puto"
+
   const tokens: string[] = []
   let run = ''
   for (const t of raw) {
@@ -78,7 +66,6 @@ function isBadWord(word: string): boolean {
   return WORD_PATTERNS.some((re) => re.test(word) || re.test(collapsed))
 }
 
-/** Devuelve la primera grosería encontrada, o null si el texto está limpio. */
 export function findProfanity(text: string | null | undefined): string | null {
   if (!text) return null
   const normalized = normalize(text)

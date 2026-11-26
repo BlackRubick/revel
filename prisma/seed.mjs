@@ -6,7 +6,6 @@ const prisma = new PrismaClient()
 async function main() {
   console.log('🌱 Seeding database...')
 
-  // Packages
   await prisma.package.upsert({
     where: { type: 'BASIC' },
     update: {},
@@ -76,7 +75,6 @@ async function main() {
     },
   })
 
-  // Admin user
   const adminPassword = await hash('Admin1234!', 12)
   await prisma.user.upsert({
     where: { email: 'admin@revel.mx' },
@@ -90,7 +88,6 @@ async function main() {
     },
   })
 
-  // Demo organizer
   const orgPassword = await hash('Organizer123!', 12)
   await prisma.user.upsert({
     where: { email: 'organizador@revel.mx' },

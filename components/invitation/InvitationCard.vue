@@ -1,5 +1,5 @@
 <template>
-  <!-- New config-driven designs (IDs like w1, xv1, b1 ...) -->
+
   <TemplateUniversal
     v-if="isNewDesign"
     :design-id="props.templateId!"
@@ -11,7 +11,6 @@
     <template #actions><slot name="actions"/></template>
   </TemplateUniversal>
 
-  <!-- Legacy designs (classic, elegante, fiesta, romantico, minimalista, esmeralda) -->
   <component
     v-else
     :is="legacyComponent"

@@ -21,7 +21,6 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 422, message: 'Datos inválidos' })
   }
 
-  // Si es SUPPLIER, solo puede crear bookings para sí mismo
   if (caller.role === 'SUPPLIER') {
     const supplierProfile = await prisma.supplier.findUnique({
       where: { supplierUserId: caller.userId },

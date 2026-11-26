@@ -19,6 +19,6 @@ export function broadcastToChat(bookingId: string, data: unknown) {
   if (!senders?.size) return
   const payload = JSON.stringify(data)
   for (const send of senders) {
-    try { send(payload) } catch { /* connection closed */ }
+    try { send(payload) } catch {  }
   }
 }

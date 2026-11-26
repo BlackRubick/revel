@@ -1,5 +1,5 @@
 <template>
-  <!-- h-screen overflow-hidden fija la altura exacta del viewport para que flex-1 en cada nivel quede acotado -->
+
   <div class="h-screen bg-revel-black flex overflow-hidden">
 
     <Transition name="fade">

@@ -1,6 +1,6 @@
 <template>
   <Teleport to="body" :disabled="inline">
-    <!-- Backdrop (panel mode only) -->
+
     <Transition name="chat-overlay">
       <div v-if="!inline && modelValue" class="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm" @click="$emit('update:modelValue', false)" />
     </Transition>
@@ -13,7 +13,7 @@
           ? 'h-full'
           : 'fixed right-0 top-0 bottom-0 z-50 w-full max-w-md border-l border-white/8 shadow-2xl'"
       >
-        <!-- Header -->
+
         <div class="flex items-center gap-3 px-5 py-4 border-b border-white/8 flex-shrink-0">
           <div class="flex-1 min-w-0">
             <h3 class="font-semibold text-white text-sm truncate">{{ supplierName }}</h3>
@@ -36,7 +36,6 @@
           </button>
         </div>
 
-        <!-- Messages -->
         <div ref="messagesEl" class="flex-1 overflow-y-auto px-4 py-4 space-y-3">
           <div v-if="loadingMessages" class="flex justify-center py-8">
             <div class="w-5 h-5 border-2 border-revel-gold/30 border-t-revel-gold rounded-full animate-spin"/>
@@ -56,13 +55,13 @@
               :class="isMine(msg) ? 'items-end' : 'items-start'"
             >
               <div class="flex items-end gap-2" :class="isMine(msg) ? 'flex-row-reverse' : 'flex-row'">
-                <!-- Avatar -->
+
                 <div class="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold mb-1" :class="isMine(msg) ? 'bg-revel-gold/20 text-revel-gold' : 'bg-white/10 text-white/60'">
                   {{ msg.sender?.name?.[0]?.toUpperCase() ?? '?' }}
                 </div>
 
                 <div class="flex flex-col gap-0.5 max-w-[78%] min-w-0" :class="isMine(msg) ? 'items-end' : 'items-start'">
-                  <!-- Bubble -->
+
                   <div
                     class="relative px-3 py-2 rounded-2xl text-sm leading-relaxed cursor-pointer select-none w-fit max-w-full break-all"
                     :class="[
@@ -71,13 +70,12 @@
                     ]"
                     @click="selectReply(msg)"
                   >
-                    <!-- Quoted reply -->
+
                     <div v-if="msg.replyTo" class="mb-2 pl-2 border-l-2 border-revel-gold/60">
                       <p class="text-[10px] font-semibold text-revel-gold/80 mb-0.5">{{ msg.replyTo.sender?.name ?? 'Mensaje' }}</p>
                       <p class="text-[11px] text-white/50 line-clamp-2">{{ msg.replyTo.message }}</p>
                     </div>
 
-                    <!-- Image -->
                     <img
                       v-if="msg.fileType === 'image'"
                       :src="msg.fileUrl!"
@@ -85,7 +83,7 @@
                       :class="msg.message ? 'mb-2' : ''"
                       @click.stop="openFile(msg.fileUrl!)"
                     />
-                    <!-- Video -->
+
                     <video
                       v-else-if="msg.fileType === 'video'"
                       :src="msg.fileUrl!"
@@ -94,7 +92,7 @@
                       :class="msg.message ? 'mb-2' : ''"
                       @click.stop
                     />
-                    <!-- File -->
+
                     <a
                       v-else-if="msg.fileType === 'file'"
                       :href="msg.fileUrl!"
@@ -111,10 +109,8 @@
                       </div>
                     </a>
 
-                    <!-- Text / caption -->
                     <span v-if="msg.message" class="block break-all whitespace-pre-wrap">{{ msg.message }}</span>
 
-                    <!-- Reply button on hover -->
                     <button
                       class="absolute top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center"
                       :class="isMine(msg) ? '-left-8' : '-right-8'"
@@ -126,14 +122,12 @@
                 </div>
               </div>
 
-              <!-- Meta -->
               <div class="flex items-center gap-1.5 px-8" :class="isMine(msg) ? 'flex-row-reverse' : 'flex-row'">
                 <span class="text-[10px] text-white/25">{{ senderLabel(msg) }}</span>
                 <span class="text-[10px] text-white/20">·</span>
                 <span class="text-[10px] text-white/25">{{ formatTime(msg.createdAt) }}</span>
               </div>
 
-              <!-- Visto -->
               <div v-if="isMine(msg) && msg.readAt && isLastReadSent(i)" class="flex justify-end px-8">
                 <span class="text-[10px] text-revel-gold/80 font-medium">Visto ✓✓</span>
               </div>
@@ -141,7 +135,6 @@
           </template>
         </div>
 
-        <!-- File preview bar -->
         <Transition name="reply-bar">
           <div v-if="pendingFile" class="px-4 pt-2 pb-0 flex-shrink-0">
             <div class="flex items-center gap-3 px-3 py-2 rounded-xl bg-white/[0.05] border border-white/10 border-b-0 rounded-b-none">
@@ -163,7 +156,6 @@
           </div>
         </Transition>
 
-        <!-- Reply preview bar -->
         <Transition name="reply-bar">
           <div v-if="replyTo && !pendingFile" class="px-4 pt-2 pb-0 flex-shrink-0">
             <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.05] border border-white/10 border-b-0 rounded-b-none">
@@ -178,7 +170,6 @@
           </div>
         </Transition>
 
-        <!-- Input -->
         <div
           class="px-4 py-3 flex-shrink-0 border-white/8"
           :class="pendingFile || replyTo ? 'border-t pt-2 rounded-t-none' : 'border-t'"
@@ -336,7 +327,7 @@ function connectSSE() {
         historicalMessages.value.push(msg)
         scrollToBottom()
       }
-    } catch { /* ignore */ }
+    } catch {  }
   }
 }
 
@@ -347,7 +338,7 @@ function disconnectSSE() {
 
 async function sendPresence(isTyping: boolean) {
   if (!props.bookingId) return
-  try { await put(`/api/chat/${props.bookingId}/presence`, { isTyping }) } catch { /* silent */ }
+  try { await put(`/api/chat/${props.bookingId}/presence`, { isTyping }) } catch {  }
 }
 
 function handleTyping() {

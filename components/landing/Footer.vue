@@ -6,9 +6,8 @@
 
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
 
-      
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-10 mb-16">
-        
+
         <div class="col-span-2 sm:col-span-1">
           <div class="flex items-center gap-3 mb-5">
             <div class="w-8 h-8 rounded-lg bg-gold-gradient flex items-center justify-center shadow-gold">
@@ -33,7 +32,6 @@
         </div>
       </div>
 
-      
       <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8"
         style="border-top: 1px solid rgba(255,255,255,0.05)">
         <p class="text-white/20 text-sm">

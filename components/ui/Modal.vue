@@ -13,7 +13,7 @@
             sizeClasses,
           ]"
         >
-          
+
           <div
             v-if="title || $slots.header"
             class="flex items-center justify-between px-6 py-4 border-b border-white/6"
@@ -36,12 +36,10 @@
             </button>
           </div>
 
-          
           <div class="flex-1 overflow-y-auto px-6 py-5">
             <slot />
           </div>
 
-          
           <div
             v-if="$slots.footer"
             class="px-6 py-4 border-t border-white/6 flex justify-end gap-3"

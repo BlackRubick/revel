@@ -1,6 +1,6 @@
 <template>
   <div v-if="event">
-    
+
     <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
       <div class="flex items-start gap-3">
         <NuxtLink to="/dashboard/events" class="w-9 h-9 rounded-xl glass flex items-center justify-center text-white/60 hover:text-white transition-colors mt-1 flex-shrink-0">
@@ -49,7 +49,6 @@
       </div>
     </div>
 
-    
     <div class="flex items-center gap-1 glass rounded-xl p-1 mb-6 w-fit">
       <button
         v-for="tab in tabs"
@@ -62,7 +61,6 @@
       </button>
     </div>
 
-    
     <div v-if="activeTab === 'overview'">
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         <UiStatsCard :value="event._count?.guests ?? 0" label="Invitados" icon-bg="bg-blue-500/10">
@@ -79,7 +77,6 @@
         </UiStatsCard>
       </div>
 
-      
       <div class="grid lg:grid-cols-2 gap-6">
         <div class="card-revel p-5">
           <h3 class="font-display text-base font-semibold text-white mb-4">Detalles del evento</h3>
@@ -107,11 +104,9 @@
           </dl>
         </div>
 
-        
         <div class="card-revel p-5 flex flex-col gap-5">
           <h3 class="font-display text-base font-semibold text-white">Links del evento</h3>
 
-          
           <div class="flex flex-col items-center gap-3 p-4 rounded-2xl border border-revel-gold/20 bg-revel-gold/5">
             <p class="text-xs text-revel-gold/70 font-medium uppercase tracking-wider">QR para mesas · Álbum digital</p>
             <div class="bg-white p-3 rounded-xl">
@@ -134,7 +129,6 @@
             </div>
           </div>
 
-
           <div class="flex flex-col items-center gap-3 p-4 rounded-2xl border border-revel-gold/20 bg-revel-gold/5">
             <p class="text-xs text-revel-gold/70 font-medium uppercase tracking-wider">QR para publicidad · Registro de invitados</p>
             <div class="bg-white p-3 rounded-xl">
@@ -156,7 +150,6 @@
               </button>
             </div>
           </div>
-
 
           <div class="space-y-2">
             <div
@@ -193,12 +186,10 @@
       </div>
     </div>
 
-    
     <div v-if="activeTab === 'guests'">
       <DashboardGuestsTab :event-id="event.id" :event-name="event.name" :package-type="event.package?.type" :event-slug="event.slug" :event-category="event.category" />
     </div>
 
-    
     <div v-if="activeTab === 'tables'">
       <UiFeatureLock
         v-if="features.cannot('tables')"
@@ -211,13 +202,11 @@
       <DashboardTablesTab v-else :event-id="event.id" :tables="event.tables ?? []" />
     </div>
 
-    <!-- Seguimiento -->
     <div v-if="activeTab === 'tracking'">
       <DashboardTrackingTab :event-id="event.id" :event-slug="event.slug" />
     </div>
   </div>
 
-  <!-- Modal: Editar evento -->
   <UiModal v-if="event" v-model="showEditModal" size="lg">
     <template #header>
       <div class="flex items-center gap-3">
@@ -234,7 +223,7 @@
     </template>
 
     <form class="space-y-5" @submit.prevent="saveEdit">
-      <!-- Portada -->
+
       <div>
         <label class="block text-sm font-medium text-white/70 mb-2">Imagen de portada</label>
         <div class="flex gap-3 items-start">
@@ -265,7 +254,6 @@
         </div>
       </div>
 
-      <!-- Plantilla de invitación -->
       <div>
         <label class="block text-sm font-medium text-white/70 mb-2">Plantilla de invitación</label>
         <div class="grid grid-cols-3 gap-2">
@@ -287,7 +275,6 @@
         </div>
       </div>
 
-      <!-- Fila 1: nombre + estado -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="sm:col-span-2">
           <UiInput v-model="editForm.name" label="Nombre del evento" required />
@@ -303,7 +290,6 @@
         />
       </div>
 
-      <!-- Fila 2: tipo + categoría + fecha + hora -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <UiSelect v-model="editForm.type" label="Tipo" :options="eventTypes" />
         <UiSelect
@@ -318,20 +304,17 @@
         <UiInput v-model="editForm.time" label="Hora" type="time" />
       </div>
 
-      <!-- Fila 3: lugar -->
       <UiInput v-model="editForm.venue" label="Nombre del lugar" required />
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <UiInput v-model="editForm.venueAddress" label="Dirección" />
         <UiInput v-model="editForm.venueMapUrl" label="URL Google Maps" />
       </div>
 
-      <!-- Fila 4: iglesia -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <UiInput v-model="editForm.churchName" label="Iglesia / Capilla" />
         <UiInput v-model="editForm.churchAddress" label="Dirección de la iglesia" />
       </div>
 
-      <!-- Fila 5: mesas -->
       <div class="grid grid-cols-2 gap-4">
         <div>
           <label class="block text-sm font-medium text-white/70 mb-1.5">Número de mesas</label>
@@ -343,7 +326,6 @@
         </div>
       </div>
 
-      <!-- Descripción + regalo -->
       <div>
         <label class="block text-sm font-medium text-white/70 mb-1.5">Descripción</label>
         <textarea v-model="editForm.description" rows="2" class="input-revel resize-none w-full" />
@@ -364,11 +346,10 @@
     </div>
   </div>
 
-  <!-- Modal: Vista previa de la invitación -->
   <Teleport to="body">
     <Transition name="preview-modal">
       <div v-if="showPreviewModal && event" class="fixed inset-0 z-[60] flex flex-col bg-revel-black">
-        <!-- Header -->
+
         <div class="border-b border-white/8 bg-revel-gray-dark/90 backdrop-blur-sm flex-shrink-0">
           <div class="flex items-center justify-between px-6 py-3">
             <div class="flex items-center gap-4">
@@ -395,7 +376,7 @@
               </div>
             </div>
             <div class="flex items-center gap-3">
-              <!-- Botón aplicar: solo si cambiaron el template -->
+
               <UiButton
                 v-if="localPreviewTemplateId !== (event.templateId ?? 'classic')"
                 size="sm"
@@ -415,7 +396,6 @@
             </div>
           </div>
 
-          <!-- Template switcher: 10 designs for this event type -->
           <div class="flex items-center gap-2 px-6 pb-3 overflow-x-auto no-scrollbar">
             <span class="text-[11px] text-white/30 flex-shrink-0 mr-1">Diseño:</span>
             <button
@@ -432,9 +412,8 @@
           </div>
         </div>
 
-        <!-- Preview area -->
         <div class="flex-1 overflow-auto flex items-start justify-center p-6 lg:p-10">
-          <!-- Mobile: phone frame -->
+
           <template v-if="previewMode === 'mobile'">
             <div class="w-[390px] flex-shrink-0">
               <div class="relative bg-revel-gray-dark rounded-[3rem] p-[10px] shadow-2xl border border-white/15 ring-1 ring-white/5">
@@ -453,7 +432,6 @@
             </div>
           </template>
 
-          <!-- Desktop: browser chrome -->
           <template v-else>
             <div class="w-full max-w-5xl flex-shrink-0">
               <div class="bg-revel-gray-dark rounded-xl overflow-hidden border border-white/10 shadow-2xl">
@@ -555,7 +533,7 @@ const availableDesigns = computed(() => {
 
 function openPreview() {
   if (!event.value) return
-  // Si el evento ya tiene un diseño nuevo, usarlo; si no, usar el primero disponible
+
   const currentId = event.value.templateId
   const designs = getDesignsByEventType(event.value.type)
   const firstDesign = designs[0]?.id ?? 'w1'
@@ -726,7 +704,6 @@ async function generateRegistroQR() {
   })
 }
 
-// Se descarga en alta resolución (1200px) para que se vea nítido impreso
 async function downloadRegistroQR() {
   if (!event.value?.slug) return
   const QRCode = await import('qrcode')
@@ -804,7 +781,6 @@ async function loadEvent(id: string) {
 
 onMounted(() => loadEvent(route.params.id as string))
 
-// El resumen se vuelve a montar al cambiar de pestaña: hay que redibujar los QR
 watch(activeTab, async (tab) => {
   if (tab !== 'overview') return
   await nextTick()

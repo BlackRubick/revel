@@ -1,9 +1,6 @@
 <template>
   <div class="min-h-screen relative overflow-hidden" :style="{ background: design.bg }">
 
-    <!-- ── DECORACIONES SVG ── -->
-
-    <!-- botanical -->
     <template v-if="design.decoration === 'botanical'">
       <svg class="absolute top-0 left-0 w-48 h-48 pointer-events-none" viewBox="0 0 200 200" fill="none">
         <path d="M10 10 C40 50,80 30,100 80" :stroke="design.primaryDeco" stroke-width="2" opacity="0.7"/>
@@ -33,7 +30,6 @@
       </svg>
     </template>
 
-    <!-- geometric -->
     <template v-else-if="design.decoration === 'geometric'">
       <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 700" fill="none" preserveAspectRatio="xMidYMid slice">
         <rect x="12" y="12" width="376" height="676" :stroke="design.primaryDeco" stroke-width="1.2" opacity="0.5"/>
@@ -48,7 +44,6 @@
       </svg>
     </template>
 
-    <!-- confetti -->
     <template v-else-if="design.decoration === 'confetti'">
       <svg class="absolute inset-0 w-full pointer-events-none" style="height:100%;min-height:600px" viewBox="0 0 400 700" fill="none" preserveAspectRatio="xMidYMid slice">
         <circle cx="30" cy="40" r="8" :fill="design.primaryDeco" opacity="0.5"/>
@@ -69,7 +64,6 @@
       </svg>
     </template>
 
-    <!-- rosas -->
     <template v-else-if="design.decoration === 'rosas'">
       <svg class="absolute top-0 left-0 w-52 h-52 pointer-events-none" viewBox="0 0 220 220" fill="none" opacity="0.45">
         <circle cx="80" cy="80" r="28" :fill="design.primaryDeco"/>
@@ -99,7 +93,6 @@
       </svg>
     </template>
 
-    <!-- estrellas -->
     <template v-else-if="design.decoration === 'estrellas'">
       <div class="absolute inset-0 pointer-events-none" :style="`background-image:radial-gradient(circle,${design.primaryDeco}22 1.5px,transparent 1.5px);background-size:28px 28px`"/>
       <svg class="absolute top-8 left-1/2 -translate-x-1/2 w-full pointer-events-none" viewBox="0 0 400 60" fill="none">
@@ -111,7 +104,6 @@
       </svg>
     </template>
 
-    <!-- corona -->
     <template v-else-if="design.decoration === 'corona'">
       <svg class="absolute top-0 left-1/2 -translate-x-1/2 w-36 h-20 pointer-events-none" viewBox="0 0 150 70" fill="none">
         <path d="M10 65 L10 38 L35 14 L75 42 L115 14 L140 38 L140 65 Z" :fill="design.primaryDeco" opacity="0.15"/>
@@ -125,7 +117,7 @@
         <rect x="70" y="46" width="10" height="13" :fill="design.secondaryDeco" opacity="0.7" rx="1"/>
         <rect x="108" y="46" width="10" height="13" :fill="design.primaryDeco" opacity="0.7" rx="1"/>
       </svg>
-      <!-- small roses left/right -->
+
       <svg class="absolute top-0 left-0 w-32 h-32 pointer-events-none" viewBox="0 0 140 140" fill="none" opacity="0.3">
         <circle cx="50" cy="50" r="20" :fill="design.secondaryDeco"/>
         <circle cx="50" cy="50" r="14" :fill="design.secondaryDeco" opacity="0.8"/>
@@ -148,7 +140,6 @@
       </svg>
     </template>
 
-    <!-- laurel -->
     <template v-else-if="design.decoration === 'laurel'">
       <div class="absolute inset-0 pointer-events-none" :style="`background-image:radial-gradient(circle,${design.primaryDeco}18 1.5px,transparent 1.5px);background-size:30px 30px`"/>
       <svg class="absolute top-10 left-1/2 -translate-x-1/2 w-64 opacity-30 pointer-events-none" viewBox="0 0 260 80" fill="none">
@@ -176,7 +167,6 @@
       </svg>
     </template>
 
-    <!-- corazones -->
     <template v-else-if="design.decoration === 'corazones'">
       <svg class="absolute inset-0 w-full pointer-events-none" style="height:100%;min-height:600px" viewBox="0 0 400 700" fill="none" preserveAspectRatio="xMidYMid slice">
         <path d="M30 45 C30 38,40 35,45 42 C50 35,60 38,60 45 C60 58,45 68,45 68 C45 68,30 58,30 45Z" :fill="design.primaryDeco" opacity="0.2"/>
@@ -189,7 +179,6 @@
       </svg>
     </template>
 
-    <!-- ondas -->
     <template v-else-if="design.decoration === 'ondas'">
       <svg class="absolute top-0 left-0 w-full pointer-events-none" viewBox="0 0 400 60" fill="none" preserveAspectRatio="none">
         <path d="M0 40 C50 20,100 60,150 40 C200 20,250 60,300 40 C350 20,400 60,400 40 L400 0 L0 0 Z" :fill="design.primaryDeco" opacity="0.12"/>
@@ -201,30 +190,27 @@
       </svg>
     </template>
 
-    <!-- minimal -->
     <template v-else-if="design.decoration === 'minimal'">
       <div class="absolute left-0 top-0 bottom-0 w-1 pointer-events-none" :style="`background:linear-gradient(to bottom,${design.accentColor},${design.secondaryDeco},${design.accentColor})`"/>
       <div class="absolute top-0 left-0 right-0 h-0.5 pointer-events-none" :style="`background:linear-gradient(to right,${design.accentColor},${design.secondaryDeco},transparent)`"/>
     </template>
 
-    <!-- baby -->
     <template v-else-if="design.decoration === 'baby'">
       <svg class="absolute inset-0 w-full pointer-events-none" style="height:100%;min-height:600px" viewBox="0 0 400 700" fill="none" preserveAspectRatio="xMidYMid slice">
-        <!-- estrellas pequeñas -->
+
         <polygon points="40,40 42,47 49,47 43,52 45,59 40,54 35,59 37,52 31,47 38,47" :fill="design.primaryDeco" opacity="0.3"/>
         <polygon points="360,60 362,67 369,67 363,72 365,79 360,74 355,79 357,72 351,67 358,67" :fill="design.primaryDeco" opacity="0.3"/>
         <polygon points="20,180 22,187 29,187 23,192 25,199 20,194 15,199 17,192 11,187 18,187" :fill="design.secondaryDeco" opacity="0.25"/>
         <polygon points="380,250 382,257 389,257 383,262 385,269 380,264 375,269 377,262 371,257 378,257" :fill="design.secondaryDeco" opacity="0.25"/>
-        <!-- luna -->
+
         <path d="M370 120 A22 22 0 1 1 352 150 A16 16 0 1 0 370 120 Z" :fill="design.primaryDeco" opacity="0.2"/>
-        <!-- burbujas -->
+
         <circle cx="25" cy="350" r="14" :stroke="design.primaryDeco" stroke-width="1.5" opacity="0.2" fill="none"/>
         <circle cx="375" cy="430" r="10" :stroke="design.primaryDeco" stroke-width="1.5" opacity="0.2" fill="none"/>
         <circle cx="30" cy="550" r="8" :stroke="design.secondaryDeco" stroke-width="1" opacity="0.2" fill="none"/>
       </svg>
     </template>
 
-    <!-- cruz (bautizo) -->
     <template v-else-if="design.decoration === 'cruz'">
       <svg class="absolute top-6 left-1/2 -translate-x-1/2 w-12 h-14 pointer-events-none" viewBox="0 0 50 60" fill="none">
         <rect x="20" y="2" width="10" height="56" rx="2" :fill="design.primaryDeco" opacity="0.35"/>
@@ -244,25 +230,20 @@
       </svg>
     </template>
 
-    <!-- ── CONTENIDO ── -->
     <div class="relative z-10 flex flex-col items-center px-6 py-14 min-h-screen">
 
-      <!-- Foto de portada -->
       <div v-if="event.coverImage" class="w-full max-w-sm rounded-2xl overflow-hidden mb-8 shadow-xl" style="height:200px">
         <img :src="event.coverImage" class="w-full h-full object-cover" />
       </div>
 
-      <!-- Tipo de evento -->
       <p class="text-xs font-bold uppercase tracking-[0.28em] mb-3" :style="{ color: design.accentColor }">
         ✦ {{ eventTypeLabel }} ✦
       </p>
 
-      <!-- Nombre del evento -->
       <h1 class="text-3xl font-bold text-center leading-tight mb-2" :style="{ color: design.titleColor }">
         {{ event.name }}
       </h1>
 
-      <!-- Divisor -->
       <div class="flex items-center gap-3 my-4 w-full max-w-xs">
         <div class="h-px flex-1" :style="`background:linear-gradient(to right,transparent,${design.accentColor})`"/>
         <svg width="14" height="14" viewBox="0 0 14 14">
@@ -271,7 +252,6 @@
         <div class="h-px flex-1" :style="`background:linear-gradient(to left,transparent,${design.accentColor})`"/>
       </div>
 
-      <!-- Fecha y hora -->
       <p class="text-base text-center italic mb-1" :style="{ color: design.bodyColor }">
         {{ formatDate(event.date) }}
       </p>
@@ -279,7 +259,6 @@
         {{ event.time }} hrs
       </p>
 
-      <!-- Invitado -->
       <div
         class="w-full max-w-sm text-center px-6 py-5 mb-6 rounded-2xl"
         :style="{ background: design.cardBg, border: `1.5px solid ${design.cardBorder}` }"
@@ -291,7 +270,6 @@
         <p v-if="companionsText" class="text-xs" :style="{ color: design.mutedColor }">{{ companionsText }}</p>
       </div>
 
-      <!-- Detalles del lugar -->
       <div class="w-full max-w-sm space-y-3 mb-6">
         <div class="flex items-start gap-3">
           <svg class="w-4 h-4 flex-shrink-0 mt-0.5" fill="none" :stroke="design.accentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -324,9 +302,8 @@
         </div>
       </div>
 
-      <!-- ── QR CODE ── -->
       <div class="w-full max-w-sm flex flex-col items-center gap-2 mb-5">
-        <!-- QR real (invitación real) -->
+
         <img
           v-if="qrImage"
           :src="qrImage"
@@ -334,24 +311,24 @@
           :style="{ border: `2px solid ${design.accentColor}40`, background: '#fff', padding: '6px' }"
           alt="Código QR de acceso"
         />
-        <!-- QR placeholder (vista previa) -->
+
         <div
           v-else
           class="w-36 h-36 rounded-2xl flex items-center justify-center"
           :style="{ border: `2px solid ${design.accentColor}35`, background: 'rgba(255,255,255,0.08)' }"
         >
-          <!-- SVG que imita un QR code -->
+
           <svg width="100" height="100" viewBox="0 0 100 100" :fill="design.accentColor">
-            <!-- Esquina sup izq -->
+
             <rect x="4" y="4" width="28" height="28" rx="3" fill="none" :stroke="design.accentColor" stroke-width="3"/>
             <rect x="10" y="10" width="16" height="16" rx="1"/>
-            <!-- Esquina sup der -->
+
             <rect x="68" y="4" width="28" height="28" rx="3" fill="none" :stroke="design.accentColor" stroke-width="3"/>
             <rect x="74" y="10" width="16" height="16" rx="1"/>
-            <!-- Esquina inf izq -->
+
             <rect x="4" y="68" width="28" height="28" rx="3" fill="none" :stroke="design.accentColor" stroke-width="3"/>
             <rect x="10" y="74" width="16" height="16" rx="1"/>
-            <!-- Datos centrales (patrón decorativo) -->
+
             <rect x="40" y="4" width="4" height="4"/><rect x="48" y="4" width="4" height="4"/><rect x="56" y="4" width="4" height="4"/>
             <rect x="40" y="12" width="4" height="4"/><rect x="56" y="12" width="8" height="4"/>
             <rect x="40" y="20" width="8" height="4"/><rect x="56" y="20" width="4" height="4"/>
@@ -379,7 +356,6 @@
         </p>
       </div>
 
-      <!-- Acciones -->
       <div class="w-full max-w-sm flex flex-col gap-2">
         <slot name="actions"/>
       </div>

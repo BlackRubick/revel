@@ -1,6 +1,6 @@
 <template>
   <div>
-    
+
     <template v-if="!selectedEventId">
       <div class="flex items-center justify-between mb-6">
         <div>
@@ -29,7 +29,7 @@
           class="card-revel overflow-hidden cursor-pointer group"
           @click="selectedEventId = event.id"
         >
-          
+
           <div class="h-32 relative overflow-hidden">
             <img
               v-if="event.coverImage"
@@ -54,7 +54,6 @@
             </div>
           </div>
 
-          
           <div class="p-4">
             <h3 class="font-display text-base font-semibold text-white mb-0.5 truncate group-hover:text-revel-gold transition-colors">
               {{ event.name }}
@@ -91,7 +90,6 @@
       </div>
     </template>
 
-    
     <template v-else>
       <div class="flex items-center gap-3 mb-6">
         <button
@@ -125,7 +123,6 @@ const selectedEventId = ref((route.query.event as string) || '')
 const loading = ref(true)
 const search = ref('')
 
-// Sincronizar selectedEventId con la URL para que el botón atrás del navegador funcione
 watch(selectedEventId, (id) => {
   router.replace({ query: id ? { event: id } : {} })
 })

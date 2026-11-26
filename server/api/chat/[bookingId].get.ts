@@ -9,7 +9,7 @@ export default defineEventHandler(async (event) => {
 
   await checkChatAccess(bookingId, user)
 
-  upsertPresence(bookingId, user.userId) // solo actualiza lastSeen, preserva isTyping del PUT
+  upsertPresence(bookingId, user.userId)
 
   await prisma.chatMessage.updateMany({
     where: { bookingId, senderId: { not: user.userId }, readAt: null },

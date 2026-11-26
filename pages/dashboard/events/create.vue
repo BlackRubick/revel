@@ -1,7 +1,6 @@
 <template>
   <div class="max-w-2xl mx-auto">
 
-    <!-- Header -->
     <div class="flex items-center gap-4 mb-8">
       <NuxtLink to="/dashboard/events" class="w-9 h-9 rounded-xl glass flex items-center justify-center text-white/60 hover:text-white transition-colors">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -16,7 +15,6 @@
 
     <form class="space-y-6" @submit.prevent="handleSubmit">
 
-      <!-- ── 1. Fondo de la invitación ───────────────────────────── -->
       <div class="card-revel p-6">
         <h3 class="font-display text-base font-semibold text-white mb-1 flex items-center gap-2">
           <span class="w-6 h-6 rounded-full bg-revel-gold text-revel-black text-xs font-bold inline-flex items-center justify-center shrink-0">1</span>
@@ -24,7 +22,6 @@
         </h3>
         <p class="text-white/40 text-xs mb-4 ml-8">¿Qué quieres que se vea de fondo?</p>
 
-        <!-- Elección -->
         <div class="grid grid-cols-2 gap-3 mb-5">
           <button
             type="button"
@@ -54,7 +51,6 @@
           </button>
         </div>
 
-        <!-- Si eligió foto -->
         <div v-if="bgMode === 'photo'">
           <div
             class="relative rounded-xl overflow-hidden border-2 border-dashed transition-all cursor-pointer"
@@ -84,7 +80,6 @@
           <input ref="fileInput" type="file" accept="image/*" class="hidden" @change="onFileChange" />
         </div>
 
-        <!-- Si eligió diseño -->
         <div v-else>
           <p class="text-xs text-white/35 mb-3">{{ availableDesigns.length }} diseños para {{ form.type ? eventTypes.find(e=>e.value===form.type)?.label : 'el tipo de evento' }}</p>
           <div class="grid grid-cols-2 gap-2 max-h-72 overflow-y-auto pr-1">
@@ -109,14 +104,13 @@
         </div>
       </div>
 
-      <!-- ── 2. Información básica ───────────────────────────────── -->
       <div class="card-revel p-6">
         <h3 class="font-display text-base font-semibold text-white mb-5 flex items-center gap-2">
           <span class="w-6 h-6 rounded-full bg-revel-gold text-revel-black text-xs font-bold inline-flex items-center justify-center shrink-0">2</span>
           Información básica
         </h3>
         <div class="space-y-4">
-          <!-- Categoría: define qué datos se piden en el registro -->
+
           <div>
             <label class="block text-sm font-medium text-white/70 mb-1.5">Categoría del evento</label>
             <div class="grid grid-cols-2 gap-3">
@@ -148,7 +142,6 @@
         </div>
       </div>
 
-      <!-- ── 3. Fecha y lugar ────────────────────────────────────── -->
       <div class="card-revel p-6">
         <h3 class="font-display text-base font-semibold text-white mb-5 flex items-center gap-2">
           <span class="w-6 h-6 rounded-full bg-revel-gold text-revel-black text-xs font-bold inline-flex items-center justify-center shrink-0">3</span>
@@ -165,7 +158,6 @@
         </div>
       </div>
 
-      <!-- ── 4. Mesas ───────────────────────────────────────────── -->
       <div class="card-revel p-6">
         <h3 class="font-display text-base font-semibold text-white mb-5 flex items-center gap-2">
           <span class="w-6 h-6 rounded-full bg-revel-gold text-revel-black text-xs font-bold inline-flex items-center justify-center shrink-0">4</span>
@@ -188,7 +180,6 @@
         </div>
       </div>
 
-      <!-- ── 5. Opciones extra ───────────────────────────────────── -->
       <div class="card-revel p-6">
         <h3 class="font-display text-base font-semibold text-white mb-5 flex items-center gap-2">
           <span class="w-6 h-6 rounded-full bg-white/10 text-white/50 text-xs font-bold inline-flex items-center justify-center shrink-0">5</span>
@@ -213,9 +204,8 @@
         </div>
       </div>
 
-      <!-- ── Botones finales ────────────────────────────────────── -->
       <div class="flex flex-col gap-3 pb-8">
-        <!-- Vista previa -->
+
         <button
           type="button"
           class="w-full btn-secondary py-3 flex items-center justify-center gap-2 text-sm font-medium"
@@ -227,7 +217,7 @@
           </svg>
           Ver cómo quedará la invitación
         </button>
-        <!-- Crear -->
+
         <div class="flex items-center gap-3">
           <NuxtLink to="/dashboard/events" class="btn-ghost px-6 py-3 text-sm">Cancelar</NuxtLink>
           <UiButton type="submit" :loading="loading" loading-text="Creando..." size="lg" class="flex-1">
@@ -237,14 +227,12 @@
       </div>
     </form>
 
-    <!-- ── MODAL DE VISTA PREVIA ──────────────────────────────── -->
     <Teleport to="body">
       <Transition name="preview-modal">
         <div v-if="showPreviewModal" class="fixed inset-0 z-50 flex flex-col bg-revel-black">
 
-          <!-- Header del modal -->
           <div class="border-b border-white/8 bg-revel-gray-dark flex-shrink-0">
-            <!-- Fila superior: título + toggles + cerrar -->
+
             <div class="flex items-center justify-between px-5 py-3">
               <div class="flex items-center gap-3">
                 <h2 class="font-display text-base font-semibold text-white">Vista previa</h2>
@@ -270,7 +258,6 @@
               </button>
             </div>
 
-            <!-- Fila de diseños (solo si bgMode === 'template') -->
             <div v-if="bgMode === 'template'" class="flex items-center gap-2 px-5 pb-3 overflow-x-auto no-scrollbar">
               <span class="text-[11px] text-white/30 flex-shrink-0 mr-1">Diseño:</span>
               <button
@@ -287,10 +274,8 @@
             </div>
           </div>
 
-          <!-- Área del preview -->
           <div class="flex-1 overflow-auto flex items-start justify-center p-4 lg:p-8 bg-revel-gray-dark/30">
 
-            <!-- Mockup teléfono -->
             <div v-if="previewDevice === 'mobile'" class="w-full max-w-[390px] flex-shrink-0">
               <div class="relative bg-revel-gray-dark rounded-[2.8rem] p-2.5 shadow-2xl border border-white/15">
                 <div class="absolute top-3.5 left-1/2 -translate-x-1/2 w-16 h-1.5 bg-revel-gray-mid rounded-full" />
@@ -311,7 +296,6 @@
               <p class="text-center text-xs text-white/20 mt-3">390 px · iPhone</p>
             </div>
 
-            <!-- Mockup desktop -->
             <div v-else class="w-full max-w-4xl flex-shrink-0">
               <div class="bg-revel-gray-dark rounded-xl overflow-hidden border border-white/10 shadow-2xl">
                 <div class="flex items-center gap-1.5 px-4 py-2.5 border-b border-white/8 bg-revel-gray-mid/50">
@@ -340,7 +324,6 @@
             </div>
           </div>
 
-          <!-- Pie del modal -->
           <div class="flex items-center justify-between px-5 py-3 border-t border-white/8 bg-revel-gray-dark flex-shrink-0">
             <p class="text-xs text-white/30">Los datos del invitado son de ejemplo</p>
             <button type="button" class="btn-secondary text-sm px-5 py-2" @click="showPreviewModal = false">
@@ -375,7 +358,6 @@ const packages = ref<{ id: string; name: string }[]>([])
 const showPreviewModal = ref(false)
 const previewDevice = ref<'mobile' | 'desktop'>('mobile')
 
-// Modo de fondo: 'photo' | 'template'
 const bgMode = ref<'photo' | 'template'>('template')
 
 const form = reactive({
@@ -399,13 +381,11 @@ const form = reactive({
   templateId: 'w1',
 })
 
-// Cuando cambia el modo, limpia el dato del otro
 watch(bgMode, (mode) => {
   if (mode === 'photo') form.templateId = 'classic'
   if (mode === 'template') form.coverImage = ''
 })
 
-// Cuando cambia el tipo de evento, seleccionar el primer diseño disponible
 watch(() => form.type, (newType) => {
   if (bgMode.value === 'template' && newType) {
     const designs = getDesignsByEventType(newType)
@@ -448,7 +428,6 @@ const eventCategories: { label: string; value: EventCategory; hint: string }[] =
   { label: 'Evento empresarial', value: 'BUSINESS', hint: 'Pide empresa, teléfono y correo' },
 ]
 
-// Al elegir "Corporativo" se sugiere la categoría empresarial
 watch(() => form.type, (t) => {
   if (t === 'corporate') form.category = 'BUSINESS'
 })
@@ -542,7 +521,7 @@ onMounted(async () => {
     packages.value = res.data ?? []
     if (packages.value.length) form.packageId = packages.value[0]!.id
   } catch {
-    // el usuario seleccionará el paquete manualmente
+
   }
 })
 </script>

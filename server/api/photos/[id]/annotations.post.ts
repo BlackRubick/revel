@@ -11,7 +11,6 @@ const schema = z.object({
   guestCode: z.string().optional(),
 })
 
-// Límite simple por IP: cada edición pasa por moderación (tiene costo).
 const WINDOW_MS = 10 * 60 * 1000
 const MAX_PER_WINDOW = 15
 const hits = new Map<string, number[]>()
@@ -47,7 +46,6 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 403, message: 'El álbum de este evento no está disponible' })
   }
 
-  // 1) Texto: filtro local, rápido y sin costo
   for (const t of [...texts, authorName ?? '']) {
     if (findProfanity(t)) {
       throw createError({ statusCode: 422, message: 'Tu texto contiene palabras no permitidas. Por favor cámbialo.' })
@@ -56,7 +54,6 @@ export default defineEventHandler(async (event) => {
 
   rateLimit(getRequestIP(event, { xForwardedFor: true }) ?? 'unknown')
 
-  // 2) Imagen: revisión visual de lo dibujado/escrito
   const verdict = await moderateAnnotationImage({ originalUrl: photo.url, editedBase64: imageBase64, texts })
   if (verdict.decision === 'REJECTED') {
     throw createError({ statusCode: 422, message: verdict.reason })

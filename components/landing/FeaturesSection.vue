@@ -23,7 +23,6 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
 
-        
         <div class="lg:col-span-2 group relative rounded-3xl overflow-hidden border border-white/[0.07] p-8 lg:p-10 flex flex-col justify-between min-h-80 animate-on-scroll"
           style="background: linear-gradient(145deg, rgba(30,30,30,0.95) 0%, rgba(10,10,10,0.98) 100%)">
 
@@ -62,7 +61,6 @@
           </div>
         </div>
 
-        
         <div class="flex flex-col gap-5">
           <div v-for="(feat, i) in sideFeatures" :key="feat.title"
             class="group relative rounded-3xl border border-white/[0.07] p-7 flex-1 overflow-hidden animate-on-scroll transition-all duration-300"
@@ -78,7 +76,6 @@
           </div>
         </div>
 
-        
         <div v-for="(feat, i) in bottomFeatures" :key="feat.title"
           class="group relative rounded-3xl border border-white/[0.07] p-7 overflow-hidden animate-on-scroll transition-all duration-300"
           :style="`transition-delay: ${(i + 2) * 80}ms; background: linear-gradient(145deg, rgba(28,28,28,0.95) 0%, rgba(10,10,10,0.98) 100%)`"

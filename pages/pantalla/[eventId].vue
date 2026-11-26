@@ -1,6 +1,6 @@
 <template>
   <div class="fixed inset-0 bg-revel-black overflow-hidden select-none" @dblclick="toggleFullscreen">
-    
+
     <Transition name="bg-fade">
       <div
         v-if="currentPhoto"
@@ -12,7 +12,6 @@
     <div class="absolute inset-0 bg-black/60 backdrop-blur-2xl" />
     <div class="absolute inset-0 bg-hero-gradient opacity-30" />
 
-    
     <div class="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-8 py-5">
       <div class="flex items-center gap-4">
         <div class="w-10 h-10 rounded-xl bg-gold-gradient flex items-center justify-center shadow-gold">
@@ -33,7 +32,6 @@
       </div>
     </div>
 
-    
     <div class="absolute inset-0 flex items-center justify-center z-10">
       <Transition :name="transitionName" mode="out-in">
         <div v-if="currentPhoto" :key="currentPhoto.id" class="relative flex items-center justify-center w-full h-full px-20 py-24">
@@ -55,7 +53,6 @@
       </Transition>
     </div>
 
-    
     <Transition name="info-fade">
       <div v-if="currentPhoto" :key="'info-' + currentPhoto.id" class="absolute bottom-20 left-0 right-0 z-20 px-8 flex flex-col items-center gap-1 pointer-events-none">
         <p v-if="currentPhoto.caption" class="text-white/90 text-lg font-medium text-center" style="text-shadow: 0 2px 10px rgba(0,0,0,0.8)">
@@ -67,7 +64,6 @@
       </div>
     </Transition>
 
-    
     <Transition name="new-photo-badge">
       <div v-if="showNewBadge" class="absolute top-20 right-8 z-30 glass-gold rounded-full px-5 py-2 flex items-center gap-2">
         <span class="w-2 h-2 rounded-full bg-revel-gold animate-ping" />
@@ -75,9 +71,8 @@
       </div>
     </Transition>
 
-    
     <div class="absolute bottom-0 left-0 right-0 z-20">
-      
+
       <div v-if="messages.length" class="border-t border-white/5 px-8 py-2.5 bg-black/30">
         <div class="flex items-center gap-3">
           <svg class="w-4 h-4 text-revel-gold flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -91,7 +86,6 @@
         </div>
       </div>
 
-      
       <div class="flex items-center gap-4 px-8 py-3 bg-black/40">
         <span class="text-white/40 text-xs font-mono tabular-nums w-16">
           {{ currentIndex + 1 }} / {{ photos.length }}
@@ -102,7 +96,7 @@
             :style="{ width: progressWidth + '%' }"
           />
         </div>
-        
+
         <div class="flex items-center gap-1">
           <button
             v-for="(_, i) in Math.min(photos.length, 15)"
@@ -114,7 +108,6 @@
       </div>
     </div>
 
-    
     <div class="absolute top-6 right-6 z-30">
       <div :class="['w-2.5 h-2.5 rounded-full', connected ? 'bg-green-400' : 'bg-red-400']" />
     </div>

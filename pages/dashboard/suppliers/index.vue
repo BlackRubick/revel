@@ -1,6 +1,6 @@
 <template>
   <div>
-    <!-- Header -->
+
     <div class="flex items-center justify-between mb-6">
       <div>
         <h2 class="font-display text-2xl font-bold text-white mb-1">Proveedores</h2>
@@ -14,7 +14,6 @@
       </UiButton>
     </div>
 
-    <!-- Filtros -->
     <div class="flex gap-2 mb-5 flex-wrap">
       <button
         v-for="cat in ['Todos', ...CATEGORIES]"
@@ -33,7 +32,6 @@
       </button>
     </div>
 
-    <!-- Grid de tarjetas -->
     <div v-if="loading" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
       <div v-for="i in 6" :key="i" class="h-44 shimmer rounded-2xl" />
     </div>
@@ -44,7 +42,7 @@
         :key="supplier.id"
         class="card-revel p-5 flex flex-col gap-3 group hover:border-white/12 transition-all"
       >
-        <!-- Top row -->
+
         <div class="flex items-start justify-between gap-2">
           <div class="flex items-center gap-3 min-w-0">
             <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 text-white/70"
@@ -63,7 +61,6 @@
           </UiBadge>
         </div>
 
-        <!-- Contacto -->
         <div class="space-y-1.5">
           <a
             v-if="supplier.phone"
@@ -107,14 +104,12 @@
           </p>
         </div>
 
-        <!-- Notas -->
         <p v-if="supplier.notes" class="text-xs text-white/35 line-clamp-2 leading-relaxed border-t border-white/6 pt-3">
           {{ supplier.notes }}
         </p>
 
-        <!-- Acciones -->
         <div class="flex gap-2 mt-auto pt-2 border-t border-white/6">
-          <!-- Ver agenda (todos) -->
+
           <NuxtLink
             :to="`/dashboard/suppliers/${supplier.id}`"
             class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-white/60 border border-white/10 hover:bg-white/5 hover:text-white transition-all"
@@ -150,7 +145,6 @@
       </div>
     </div>
 
-    <!-- Empty state -->
     <div v-else class="card-revel p-16 text-center">
       <div class="w-16 h-16 rounded-2xl bg-revel-gold/8 flex items-center justify-center mx-auto mb-4">
         <svg class="w-8 h-8 text-revel-gold/60" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
@@ -164,7 +158,6 @@
       <UiButton v-if="isAdmin" size="sm" @click="openAdd">Agregar proveedor</UiButton>
     </div>
 
-    <!-- Modal: Crear / Editar -->
     <UiModal v-model="showModal" size="lg">
       <template #header>
         <div class="flex items-center gap-3">
@@ -182,7 +175,7 @@
 
       <form class="space-y-0" @submit.prevent="saveSupplier">
         <div class="grid grid-cols-2 gap-4">
-          <!-- Columna izquierda -->
+
           <div class="space-y-3">
             <UiInput v-model="form.name" label="Nombre del proveedor" placeholder="Ej. Flores del Valle" required>
               <template #prefix>
@@ -192,7 +185,6 @@
               </template>
             </UiInput>
 
-            <!-- Categoría -->
             <div>
               <label class="block text-sm font-medium text-white/70 mb-1.5">
                 Categoría <span class="text-revel-gold">*</span>
@@ -225,7 +217,6 @@
             </UiInput>
           </div>
 
-          <!-- Columna derecha -->
           <div class="space-y-3">
             <UiInput v-model="form.phone" label="Teléfono / WhatsApp" placeholder="55 0000 0000">
               <template #prefix>
@@ -261,7 +252,6 @@
           </div>
         </div>
 
-        <!-- Estado (solo edición) -->
         <div v-if="isEditing" class="pt-4">
           <label class="block text-sm font-medium text-white/70 mb-2">Estado</label>
           <div class="grid grid-cols-2 gap-2">
@@ -303,7 +293,6 @@
       </template>
     </UiModal>
 
-    <!-- Modal: Confirmar eliminar -->
     <UiModal v-model="showDeleteModal" title="Eliminar proveedor">
       <div class="text-center py-2">
         <div class="w-14 h-14 rounded-2xl bg-red-500/10 flex items-center justify-center mx-auto mb-4">
